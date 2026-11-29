@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Trip 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F8F2;--bg2:#E8EEE5;--acc:#78947B;--ink:#304538;--card:#FFFFFF;--line:#d9e1d6;--mute:#5b6f61;--warn:#8a5a14;--warnbg:#fbf3e2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+header{background:var(--bg2);padding:20px 16px 12px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:24px;line-height:1.3}
+header p{margin:4px 0 0;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:14px 4px;min-height:48px;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:16px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+h2{font-size:20px;margin:0 0 10px}
+h3{font-size:17px;margin:0 0 6px}
+.mute{color:var(--mute)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--bg2);border-radius:12px;padding:10px 12px}
+.fact small{display:block;color:var(--mute);font-size:14px}
+.fact b{font-size:18px}
+.leg{display:grid;gap:10px}
+.leg a{display:block;text-decoration:none;color:inherit;background:var(--bg2);border-radius:12px;padding:12px 14px;min-height:48px}
+.leg b{display:block}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:10px 0}
+.days button{font:inherit;min-height:48px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink);cursor:pointer;line-height:1.2;padding:4px}
+.days button small{display:block;color:var(--mute);font-size:13px}
+.days button.has{background:var(--bg2)}
+.days button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.days button.on small{color:#fff}
+.pager{display:flex;gap:8px}
+.pager button{flex:1;font:inherit;font-weight:600;min-height:48px;border-radius:10px;border:1px solid var(--acc);background:#fff;color:var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+.dayhead{margin:14px 0 8px}
+.dayhead h2{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--bg2);border-radius:999px;padding:2px 12px;font-size:15px}
+.act{display:grid;grid-template-columns:44px 64px 1fr;gap:6px 8px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.act:first-child{border-top:0}
+.ico{font-size:22px;line-height:1.4;text-align:center}
+.time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);padding-top:2px}
+.time.none{font-weight:400;color:var(--mute)}
+.place{display:block;color:var(--mute);font-size:15px}
+.rest{background:#eef4ec;margin:0 -16px;padding-left:16px;padding-right:16px;border-left:4px solid var(--acc)}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px}
+.empty{text-align:center;color:var(--mute);padding:24px 8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:15px}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:0;background:var(--bg2)}
+.na{color:var(--mute);font-style:italic}
+ul{padding-left:20px;margin:6px 0}
+li{margin:6px 0}
+footer{max-width:760px;margin:0 auto;padding:8px 16px 32px;color:var(--mute);font-size:15px}
+@media (max-width:420px){.act{grid-template-columns:36px 1fr}.act .time{grid-column:2}.act .body{grid-column:2}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grp{margin:14px 0 4px;font-weight:700;color:var(--ink);font-size:17px}
+.grp small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.drow{display:grid;grid-template-columns:78px 1fr;gap:8px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;min-height:48px;cursor:pointer}
+.drow b{display:block}
+.drow small{display:block;color:var(--mute);font-size:14px}
+.drow.plane{background:#eaf1f6;border-color:#c9d9e6}
+.drow.tet{background:#f6efe4;border-color:#eadcc4}
+.drow.tet,.drow.plane{cursor:default}
+.badge{display:inline-block;border-radius:999px;padding:0 10px;font-size:14px;background:var(--bg2);margin-top:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Family Trip 2027</h1>
+  <p>Lịch trình chuyến đi của gia đình</p>
+</header>
+<nav role="tablist" aria-label="Mục chính">
+  <button role="tab" data-tab="tq" aria-selected="true">Tổng quan</button>
+  <button role="tab" data-tab="lt" aria-selected="false">Lịch trình</button>
+  <button role="tab" data-tab="ln" aria-selected="false">Lưu ý</button>
+</nav>
+<main>
+<section id="tq" class="on">
+  <div class="card">
+    <h2>Chuyến đi gia đình</h2>
+    <div class="facts">
+      <div class="fact"><small>Khởi hành</small><b>23/01/2027</b></div>
+      <div class="fact"><small>Thành viên</small><b>5 người</b></div>
+      <div class="fact" style="grid-column:1/-1"><small>Tổng chi phí tạm tính</small><b id="topTotal"></b></div>
+    </div>
+    <p class="mute" style="margin:10px 0 0">2 người 50 tuổi, 2 người 70 tuổi, 1 bé 2,5 tuổi.</p>
+  </div>
+  <div class="card">
+    <h2>Các chặng</h2>
+    <div class="leg" id="legs"></div>
+  </div>
+  <div class="card" id="todayCard"></div>
+  <div class="card">
+    <h2>Lịch trình theo tour và ngày</h2>
+    <div id="byTour"></div>
+  </div>
+  <div class="card">
+    <h2>Chi phí dự kiến</h2>
+    <table id="costTable"></table>
+    <p class="mute" id="costNote"></p>
+  </div>
+</section>
+
+<section id="lt">
+  <div class="card">
+    <h2>Chọn ngày</h2>
+    <div class="days" id="dayGrid"></div>
+    <div class="pager"><button id="prev">← Ngày trước</button><button id="next">Ngày sau →</button></div>
+  </div>
+  <div class="card" id="dayView"></div>
+</section>
+
+<section id="ln">
+  <div class="card"><h2>Ngày cần chú ý</h2><div id="early"></div></div>
+  <div class="card">
+    <h2>Chuẩn bị</h2>
+    <ul>
+      <li>Chuẩn bị thuốc cá nhân của từng người.</li>
+      <li>Chuẩn bị đồ dùng cho bé: quần áo, đồ ăn nhẹ, nước, đồ chơi.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Cần xác nhận với công ty du lịch</h2>
+    <ul>
+      <li>Giá cho trẻ em (bé 2,5 tuổi).</li>
+      <li>Cách xếp phòng cho 5 người.</li>
+      <li>Các khoản chưa bao gồm trong giá tour.</li>
+      <li>Giá tour Củ Chi cho đúng ngày đi.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Cách đọc lịch</h2>
+    <ul>
+      <li>Hoạt động nào nguồn chỉ ghi sáng, trưa, chiều hoặc tối thì giữ nguyên như vậy, không tự đặt giờ.</li>
+      <li>Các hoạt động ghi "tự túc" hoặc "tự do" là không nằm trong chương trình chính thức của tour.</li>
+      <li>Phần nghỉ ngơi được tô nền xanh nhạt để dễ nhận ra.</li>
+      <li>Dòng nền vàng là lưu ý dành cho người lớn tuổi và trẻ nhỏ.</li>
+    </ul>
+  </div>
+  <div class="card" id="mismatch"></div>
+</section>
+</main>
+<footer>Dữ liệu lấy từ bảng lịch tổng (tab Trang tính7). Đây là bản dữ liệu nhúng sẵn, cần cập nhật lại khi bảng nguồn thay đổi.</footer>
+
+<script>
+const DAYS=[
+{d:"23/01/2027",w:"Thứ Bảy",l:"16/12",rows:[["","","22:00 (10pm) bắt đầu",""]]},
+{d:"24/01/2027",w:"Chủ nhật",l:"17/12",rows:[
+["TP.HCM","08:00","Ăn sáng, xe đưa đoàn đến Dinh Độc Lập",""],
+["TP.HCM","08:30","Dinh Độc Lập (Hội trường Thống Nhất): phòng họp, hầm chỉ huy, xe tăng ở sân, nơi diễn ra sự kiện 30/4/1975",""],
+["TP.HCM","10:30","Bảo tàng Chứng tích Chiến tranh (28 Võ Văn Tần): hiện vật và hình ảnh chiến tranh; có ảnh nặng, cân nhắc khi đi cùng bé",""],
+["TP.HCM","12:00","Ăn trưa gần khu trung tâm",""],
+["TP.HCM","13:30","Nghỉ trưa tại khách sạn (người lớn tuổi và bé)",""],
+["TP.HCM","15:00","Bảo tàng Thành phố Hồ Chí Minh (65 Lý Tự Trọng): nhà cũ Dinh Gia Long, hầm bí mật, hiện vật thời kháng chiến",""],
+["TP.HCM","16:30","Dạo quanh Nhà thờ Đức Bà, Bưu điện Thành phố, cà phê nghỉ chân",""],
+["TP.HCM","18:00","Ăn tối, về khách sạn nghỉ ngơi",""]]},
+{d:"25/01/2027",w:"Thứ Hai",l:"18/12",rows:[
+["TP.HCM","07:00","Xe đón khách tại khách sạn (khu vực Quận 1, 3, 4, Tân Bình)","Tour Địa đạo Củ Chi trên Agoda, nhóm nhỏ, tối đa khoảng 8 tiếng gồm đưa đón. Giá ngày 30/11/2026, cần kiểm tra lại giá ngày 25/01/2027"],
+["Củ Chi","","Đến khu di tích Địa đạo Củ Chi, nghe HDV giới thiệu mạng lưới hầm ngầm của du kích trong chiến tranh",""],
+["Củ Chi","","Tham quan khu sinh hoạt, không gian họp, nhà bếp, kho tiếp tế dưới lòng đất",""],
+["Củ Chi","","Xem các loại bẫy, mìn tự chế và tìm hiểu chiến thuật du kích",""],
+["Củ Chi","","Chui thử vào đoạn hầm ngầm","Hầm hẹp, cân nhắc với hai cụ 70 tuổi và bé 2,5 tuổi; có thể chỉ đi bên ngoài"],
+["TP.HCM","15:00","Kết thúc tour, xe đưa đoàn về lại khách sạn ở TP.HCM",""]]},
+{d:"26/01/2027",w:"Thứ Ba",l:"19/12",rows:[
+["Cam Ranh","08:00","Xe và HDV đón đoàn tại sân bay Cam Ranh, về thành phố Nha Trang",""],
+["Nha Trang","11:30","Ăn trưa tại Nhà hàng Bờ Biển Vàng",""],
+["Nha Trang","12:30","Nhận phòng khách sạn 4 sao sát biển, nghỉ ngơi",""],
+["Nha Trang","14:00","Tự do dạo công viên bờ biển Trần Phú, tắm biển",""],
+["Nha Trang","18:00","Ăn tối buffet tại Nhà hàng Nha Trang Xưa",""],
+["Nha Trang","20:00","Xe đưa về khách sạn, tự do dạo phố biển, chợ đêm hoặc cà phê ngắm biển",""]]},
+{d:"27/01/2027",w:"Thứ Tư",l:"20/12",rows:[
+["Nha Trang","07:00","Ăn sáng buffet tại khách sạn",""],
+["Nha Trang","08:00","Xe đưa ra Cảng Vĩnh Trường, lên cano cao tốc",""],
+["Vịnh Nha Trang","09:30","Bãi Tranh: tắm biển, thư giãn; trò chơi thể thao biển (tự túc)",""],
+["Vịnh Nha Trang","11:30","Ăn trưa hải sản tại nhà hàng nổi Làng Chài",""],
+["Vịnh Nha Trang","13:00","Đảo Hòn Tằm: tắm bùn khoáng nóng, hồ bơi vô cực",""],
+["Nha Trang","15:00","Cano về đất liền, xe đưa về khách sạn",""],
+["Nha Trang","18:00","Ăn tối tại Nhà hàng Làng Ngon",""],
+["Nha Trang","20:00","Tự do dạo phố biển, chợ đêm",""]]},
+{d:"28/01/2027",w:"Thứ Năm",l:"21/12",rows:[
+["Nha Trang","07:00","Ăn sáng buffet tại khách sạn",""],
+["Nha Trang","08:15","Ra cảng, cáp treo vượt biển (hoặc cano) sang đảo Hòn Tre – VinWonders",""],
+["Hòn Tre","09:00","Adventure Land: trò chơi cảm giác mạnh",""],
+["Hòn Tre","10:30","King's Garden (vườn thú), World Garden, Sky Wheel",""],
+["Hòn Tre","11:45","Ăn trưa buffet tại Nhà hàng Sea Coral",""],
+["Hòn Tre","13:30","Sea World: thủy cung, Water World, show Nàng tiên cá",""],
+["Hòn Tre","15:30","Vinpearl Harbour: tham quan, mua sắm",""],
+["Hòn Tre","17:30","Ăn tối tại nhà hàng bên đảo Vinpearl / Vinpearl Harbour",""],
+["Hòn Tre","19:00","Xem Nhạc Nước và Tata Show",""],
+["Nha Trang","20:30","Cáp treo về đất liền, xe đưa về khách sạn",""]]},
+{d:"29/01/2027",w:"Thứ Sáu",l:"22/12",rows:[
+["Nha Trang","06:30","Ăn sáng tại khách sạn",""],
+["Nha Trang","08:00","Xe và HDV đón đoàn khởi hành đi Ninh Thuận",""],
+["Ninh Thuận","10:00","Đồng Cừu Suối Tiên: check-in cùng đàn cừu",""],
+["Ninh Thuận","11:00","Đèo Bình Tiên – Vĩnh Hy: ngắm cung đường đèo ven biển",""],
+["Ninh Thuận","11:30","Ăn trưa hải sản tại Resort Vĩnh Hy, nghỉ ngơi",""],
+["Ninh Thuận","13:15","Vườn Nho Thái An: hái nho, thưởng thức mật nho, rượu nho",""],
+["Ninh Thuận","14:30","Hang Rái (Vườn Quốc gia Núi Chúa): bãi san hô cổ, thác nước trên biển",""],
+["Nha Trang","15:30","Xe đưa về khách sạn nghỉ ngơi",""],
+["Nha Trang","18:00","Ăn tối tại Nhà hàng Cơm Niêu Bờ Biển Vàng",""],
+["Nha Trang","19:30","Tự do dạo phố biển, chợ đêm hoặc nghỉ ngơi",""]]},
+{d:"30/01/2027",w:"Thứ Bảy",l:"23/12",rows:[
+["Nha Trang","06:30","Ăn sáng buffet, làm thủ tục trả phòng, gửi hành lý tại lễ tân",""],
+["Nha Trang","08:00","Xe và HDV đón đoàn, bắt đầu City Tour",""],
+["Nha Trang","08:30","Tháp Bà Ponagar",""],
+["Nha Trang","09:15","Danh thắng Hòn Chồng, nghe nhạc dân tộc tại Hội quán Vịnh Nha Trang",""],
+["Nha Trang","10:00","Nhà thờ Đá (Nhà thờ Chánh Tòa Kito)",""],
+["Nha Trang","10:30","Chùa Long Sơn, tượng Kim Thân Phật Tổ",""],
+["Nha Trang","11:30","Ăn trưa nem nướng Ninh Hòa tại Nhà hàng Đặng Văn Quyên",""],
+["Nha Trang","13:00","Ghé siêu thị đặc sản Khánh Hòa mua quà (yến sào, chả cá, hải sản khô)",""],
+["Cam Ranh","","Kết thúc tour, xe tiễn ra sân bay Cam Ranh / bến xe / điểm hẹn",""]]},
+{d:"31/01/2027",w:"Chủ nhật",l:"24/12",rows:[]},
+{d:"01/02/2027",w:"Thứ Hai",l:"25/12",rows:[]},
+{d:"02/02/2027",w:"Thứ Ba",l:"26/12",rows:[]},
+{d:"03/02/2027",w:"Thứ Tư",l:"27/12",rows:[]},
+{d:"04/02/2027",w:"Thứ Năm",l:"28/12",rows:[]},
+{d:"05/02/2027",w:"Thứ Sáu",l:"29/12",rows:[]},
+{d:"06/02/2027",w:"Thứ Bảy",l:"01/01",rows:[]},
+{d:"07/02/2027",w:"Chủ nhật",l:"02/01",rows:[]},
+{d:"08/02/2027",w:"Thứ Hai",l:"03/01",mt:"Tour Châu Đốc – Hà Tiên – Cần Thơ 4 ngày 3 đêm chỉ khởi hành thứ Tư và thứ Bảy, còn 08/02 là thứ Hai. Cần xác nhận lại ngày khởi hành với công ty du lịch.",rows:[["TP.HCM", "06:30", "Xe đón khách tại điểm hẹn, đi Đồng Tháp", ""], ["Bình Chánh", "Sáng", "Ăn sáng tại Vạn Thịnh Restop (Bình Chánh)", ""], ["Đồng Tháp", "10:00", "KDL Gáo Giồng: tắc ráng giữa sen súng, rừng tràm", ""], ["Đồng Tháp", "12:00", "Ăn trưa đặc sản địa phương", ""], ["Đồng Tháp", "13:30", "Khởi hành đi Châu Đốc", ""], ["Châu Đốc", "17:30", "Nhận phòng khách sạn Châu Đốc", ""], ["Châu Đốc", "18:30", "Ăn tối nhà hàng", ""], ["Châu Đốc", "Tối", "Tự do khám phá Châu Đốc", ""]]},
+{d:"09/02/2027",w:"Thứ Ba",l:"04/01",rows:[["Châu Đốc", "Sáng", "Ăn sáng tại khách sạn", ""], ["Châu Đốc", "Sáng", "Miếu Bà Chúa Xứ, lăng Thoại Ngọc Hầu, chùa Tây An", ""], ["Tịnh Biên - Nhà Bàng", "Sáng", "Kênh Vĩnh Tế, dãy Thất Sơn, chùa Khmer, Nhà Bàng", ""], ["Rừng tràm Trà Sư", "Sáng", "Rừng tràm Trà Sư: tắc ráng, đò chèo", ""], ["Rừng tràm Trà Sư", "12:00", "Ăn trưa tại nhà hàng", ""], ["Hà Tiên", "13:30", "Đi Hà Tiên: chùa Phù Dung, lăng Mạc Cửu", ""], ["Hà Tiên", "Chiều", "Cung đường biển Hà Tiên", ""], ["Hà Tiên", "Tối", "Nhận phòng khách sạn Hà Tiên", ""], ["Hà Tiên", "Tối", "Ăn tối tại nhà hàng", ""], ["Hà Tiên", "Tối", "Tự do dạo phố đêm Hà Tiên", ""]]},
+{d:"10/02/2027",w:"Thứ Tư",l:"05/01",rows:[["Hà Tiên", "Sáng", "Ăn sáng tại khách sạn, trả phòng", ""], ["Hà Tiên", "Sáng", "Chùa Hang (chùa Hải Sơn), khoảng 45 phút", ""], ["Hà Tiên", "Sáng", "Hòn Phụ Tử", ""], ["Rạch Giá", "Sáng", "Về Rạch Giá", ""], ["Rạch Giá", "12:15", "Ăn trưa tại Rạch Giá", ""], ["Cần Thơ", "Chiều", "Đi Cần Thơ, nhận phòng khách sạn", ""], ["Cần Thơ", "18:30", "Ăn tối trên du thuyền 5 sao sông Cần Thơ, nghe đờn ca tài tử", ""]]},
+{d:"11/02/2027",w:"Thứ Năm",l:"06/01",rows:[["Cần Thơ", "06:00", "Trả phòng, ăn buffet sáng tại khách sạn", ""], ["Cần Thơ", "Sáng", "Thuyền trên sông Cần Thơ: cảng cá, chợ Cần Thơ, cầu Quang Trung", ""], ["Cần Thơ", "Sáng", "Chợ nổi Cái Răng, làng nghề hủ tiếu", ""], ["Cần Thơ", "Sáng", "Làng du lịch Mỹ Khánh", ""], ["Cần Thơ", "Sáng", "Thiền viện Trúc Lâm Phương Nam", ""], ["Cần Thơ", "12:00", "Ăn trưa tại KDL Mỹ Khánh", ""], ["Cần Thơ", "13:30", "Căn nhà màu tím", ""], ["Trên đường về", "Chiều", "Về TP.HCM, khoảng 17:30", ""]]},
+{d:"12/02/2027",w:"Thứ Sáu",l:"07/01",rows:[]},
+{d:"13/02/2027",w:"Thứ Bảy",l:"08/01",rows:[["","11:55","Khởi hành từ HCM",""]]}
+];
+DAYS[0].tag="plane";DAYS[21].tag="plane";
+for(let i=8;i<=15;i++)DAYS[i].tag="tet";DAYS[20].tag="hcm";
+const SUM={"24/01/2027":"Dinh Độc Lập, Bảo tàng Chứng tích Chiến tranh, Bảo tàng TP.HCM","25/01/2027":"Địa đạo Củ Chi","26/01/2027":"Đón tại sân bay Cam Ranh, nhận phòng, buffet Nha Trang Xưa","27/01/2027":"3 đảo VIP, tắm bùn Hòn Tằm","28/01/2027":"VinWonders, Vinpearl Harbour","29/01/2027":"Đồng Cừu, Vĩnh Hy, Hang Rái, Vườn Nho","30/01/2027":"City tour Nha Trang, tiễn đoàn","08/02/2027":"Đồng Tháp (Gáo Giồng), Châu Đốc","09/02/2027":"Núi Sam, Trà Sư, Hà Tiên","10/02/2027":"Chùa Hang, Hòn Phụ Tử, Rạch Giá, Cần Thơ, du thuyền","11/02/2027":"Chợ nổi Cái Răng, Mỹ Khánh, về TP.HCM"};
+const GROUPS=[
+ {n:"Ngày bắt đầu",s:"Di chuyển bằng máy bay",r:[0,0]},
+ {n:"TP.HCM – Củ Chi",s:"24–25/01/2027",r:[1,2]},
+ {n:"Nha Trang – Ninh Thuận",s:"26–30/01/2027",r:[3,7]},
+ {n:"Nghỉ Tết",s:"31/01 – 07/02/2027",r:[8,15]},
+ {n:"Miền Tây – Châu Đốc, Hà Tiên, Cần Thơ",s:"08–11/02/2027 (4 ngày 3 đêm)",r:[16,19]},
+ {n:"Nghỉ ở TP.HCM",s:"12/02/2027",r:[20,20]},
+ {n:"Ngày kết thúc",s:"Di chuyển bằng máy bay",r:[21,21]}
+];
+const LEGS=[
+ {n:"TP.HCM – Củ Chi",t:"23–25/01/2027",from:0},
+ {n:"Nha Trang – Ninh Thuận",t:"26–30/01/2027",from:3},
+ {n:"Miền Tây",t:"Châu Đốc – Hà Tiên – Cần Thơ, 4 ngày 3 đêm, 08–11/02/2027",from:16}
+];
+const COST=[
+ ["Tour Nha Trang 5N4Đ",23000000],["Tour Củ Chi",1615900],["Tour Hà Tiên – Cần Thơ 4N3Đ",22500000],
+ ["Vé tham quan 24/01",null],["Ăn uống, đi lại, khách sạn 23–25/01",null],["Chi phí khác",null]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const vnd=n=>n.toLocaleString("vi-VN")+" ₫";
+let cur=0;
+
+function kind(t){
+  const s=t.toLowerCase();
+  if(/^(xe |cano|cáp treo|khởi hành|di chuyển|rời |tiễn|kết thúc)/.test(s))return["🚌",""];
+  if(/^(ăn|buffet)/.test(s)&&!/nhận phòng/.test(s))return["🍜",""];
+  if(/nghỉ trưa|nghỉ ngơi|nhận phòng|trả phòng|về khách sạn|nghỉ chân/.test(s)&&!/ăn tối tại nhà hàng, sau/.test(s)&&!/^ăn/.test(s))return["🛏️","rest"];
+  if(/^ăn|ăn sáng|ăn trưa|ăn tối|buffet/.test(s))return["🍜",""];
+  return["🏛️",""];
+}
+function clean(t,time){
+  if(time&&/^\d{1,2}:\d{2}$/.test(time))t=t.replace(/^(khoảng\s)?\d{1,2}:\d{2}\s*/i,"");
+  return t.replace(/^(chiều|tối|sáng|trưa):\s*/i,"").replace(/^./,c=>c.toUpperCase());
+}
+function regionOf(d){const s=[];d.rows.forEach(r=>{const p=r[0];if(p&&!s.includes(p))s.push(p)});return s}
+function hasData(d){return d.rows.length>0}
+
+function renderDay(i){
+  cur=i;const d=DAYS[i];
+  document.querySelectorAll("#dayGrid button").forEach((b,k)=>b.classList.toggle("on",k===i));
+  $("#prev").disabled=i===0;$("#next").disabled=i===DAYS.length-1;
+  const reg=regionOf(d);
+  let h=`<div class="dayhead"><h2>${d.w}, ${d.d}</h2><div class="chips"><span class="chip">Âm lịch ${d.l}</span>${reg.length?`<span class="chip">${esc(reg.join(" → "))}</span>`:""}</div></div>`;
+  if(d.tag==="plane")h=h.replace("</div></div>",'<span class="chip">Di chuyển bằng máy bay</span></div></div>');
+  if(d.tag==="tet")h=h.replace("</div></div>",'<span class="chip">Nghỉ Tết</span></div></div>');
+  if(d.tag==="hcm")h=h.replace("</div></div>",'<span class="chip">Nghỉ ở TP.HCM</span></div></div>');
+  if(d.mt)h+=`<div class="alert">${esc(d.mt)}</div>`;
+  if(!hasData(d))h+=`<div class="empty">${d.tag==="tet"?"Nghỉ Tết, không có lịch trong ngày này.":d.tag==="hcm"?"Nghỉ ngơi ở TP.HCM, không có lịch trong ngày này.":"Chưa có lịch cho ngày này."}</div>`;
+  else{
+    h+=`<div style="margin-top:10px">`;
+    d.rows.forEach(r=>{
+      const [place,time,text,note]=r;const [ic,cls]=kind(clean(text,time));
+      const elder=/\bbé\b|hai cụ|người lớn tuổi/i.test(text+" "+note);
+      h+=`<div class="act ${cls}"><div class="ico" aria-hidden="true">${ic}</div>
+      <div class="time ${time?"":"none"}">${time?esc(time):"Chưa ghi giờ"}</div>
+      <div class="body">${esc(clean(text,time))}${place?`<span class="place">${esc(place)}</span>`:""}
+      ${note?`<div class="alert">${esc(note)}</div>`:""}${(!note&&elder)?`<div class="alert">Lưu ý cho người lớn tuổi và trẻ nhỏ.</div>`:""}</div></div>`});
+    h+=`</div>`;
+  }
+  $("#dayView").innerHTML=h;
+}
+function build(){
+  $("#dayGrid").innerHTML=DAYS.map((d,i)=>`<button class="${hasData(d)?"has":""}" data-i="${i}" aria-label="${d.w} ${d.d}">${d.d.slice(0,2)}<small>Th${+d.d.slice(3,5)}</small></button>`).join("");
+  document.querySelectorAll("#dayGrid button").forEach(b=>b.onclick=()=>renderDay(+b.dataset.i));
+  $("#prev").onclick=()=>renderDay(Math.max(0,cur-1));
+  $("#next").onclick=()=>renderDay(Math.min(DAYS.length-1,cur+1));
+  $("#legs").innerHTML=LEGS.map(l=>`<a href="#" data-go="${l.from}"><b>${esc(l.n)}</b><span class="mute">${esc(l.t)}</span></a>`).join("");
+  document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();show("lt");renderDay(+a.dataset.go)});
+  $("#byTour").innerHTML=GROUPS.map(g=>`<div class="grp">${esc(g.n)}<small>${esc(g.s)}</small></div>`+DAYS.slice(g.r[0],g.r[1]+1).map((d,k)=>{
+    const i=g.r[0]+k;const t=d.tag;
+    const main=t==="plane"?"Di chuyển bằng máy bay":t==="tet"?"Nghỉ Tết":t==="hcm"?"Nghỉ ở TP.HCM":(SUM[d.d]||"");
+    const sub=t==="plane"?(i===0?"Ngày bắt đầu chuyến đi":"Ngày kết thúc chuyến đi"):"";
+    return `<button class="drow ${t||""}" ${t?"":`data-day="${i}"`}><div><b>${d.d.slice(0,5)}</b><small>${d.w}</small></div><div><b>${esc(main)}</b>${sub?`<small>${sub}</small>`:""}${t==="plane"&&d.rows.length?`<small>${esc(d.rows[0][1]?d.rows[0][1]+" ":"")}${esc(d.rows[0][2])}</small>`:""}</div></button>`}).join("")).join("");
+  document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{show("lt");renderDay(+b.dataset.day)});
+  // cost
+  const known=COST.filter(c=>c[1]!==null).reduce((a,c)=>a+c[1],0);
+  $("#costTable").innerHTML=`<tr><th>Hạng mục</th><th class="r">Dự kiến</th></tr>`+COST.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${c[1]===null?'<span class="na">Chưa xác định</span>':vnd(c[1])}</td></tr>`).join("")+`<tr class="tot"><td>Tổng tạm tính</td><td class="r">${vnd(known)}</td></tr>`;
+  $("#topTotal").textContent=vnd(known);
+  $("#costNote").textContent="Tổng lấy từ bảng chi phí gốc, chưa gồm các khoản chưa xác định. Giá tour Nha Trang tính cho 4 khách, tour Miền Tây tạm tính 5 khách; giá cho bé chưa xác nhận. Giá Củ Chi cần kiểm tra lại cho ngày đi.";
+  // lưu ý: early days
+  const early=[];
+  DAYS.forEach(d=>{const t=d.rows.map(r=>r[1]).find(x=>/^\d{1,2}:\d{2}$/.test(x));const first=d.rows.length&&/^\d{1,2}:\d{2}$/.test(d.rows[0][1])?d.rows[0][1]:null;
+    if(first&&first<"07:00")early.push(`${d.w} ${d.d}: bắt đầu từ ${first}`)});
+  const late=[];DAYS.forEach(d=>{const l=d.rows[d.rows.length-1];if(l&&l[1]>="19:00"&&/^\d{1,2}:\d{2}$/.test(l[1]))late.push(`${d.w} ${d.d}: kết thúc lúc ${l[1]}`)});
+  const far=DAYS.filter(d=>d.rows.some(r=>/cà mau|ninh thuận|đồng tháp|hà tiên/i.test(r[0]))).map(d=>`${d.w} ${d.d}`);
+  $("#early").innerHTML=`<h3>Dậy sớm</h3><ul>${early.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Không có</li>"}</ul>
+   <h3>Về muộn</h3><ul>${late.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Không có</li>"}</ul>
+   <h3>Di chuyển xa</h3><p class="mute" style="margin:0">${esc(far.join("; "))}</p>
+   <h3>Thời gian nghỉ</h3><p class="mute" style="margin:0">Ngày 24/01 có nghỉ trưa 13:30 tại khách sạn. Các ngày khác chưa có giờ nghỉ riêng, nên cân nhắc nghỉ nếu hai cụ hoặc bé mệt. Đây chỉ là đề xuất, không thuộc lịch chính thức.</p>`;
+  $("#mismatch").innerHTML=`<h2>Cần xác nhận</h2><ul><li>Tour Châu Đốc – Hà Tiên – Cần Thơ chỉ khởi hành thứ Tư và thứ Bảy, còn ngày bắt đầu trong lịch là thứ Hai 08/02/2027.</li><li>Tour về đến TP.HCM khoảng 17:30 ngày 11/02. Ngày 12/02 để trống và ghi là nghỉ ở TP.HCM.</li><li>Ngày 23/01 và 13/02 là ngày di chuyển bằng máy bay.</li></ul>`;
+  // today
+  const t=new Date();const ds=String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0")+"/"+t.getFullYear();
+  const ti=DAYS.findIndex(d=>d.d===ds);
+  $("#todayCard").innerHTML=ti>=0?`<h2>Hôm nay</h2><p>${DAYS[ti].w}, ${DAYS[ti].d}. <a href="#" id="goToday">Xem lịch hôm nay</a></p>`:`<h2>Bắt đầu</h2><p class="mute">Chuyến đi bắt đầu từ ${DAYS[0].d}. Mở mục Lịch trình để xem từng ngày.</p>`;
+  const g=$("#goToday");if(g)g.onclick=e=>{e.preventDefault();show("lt");renderDay(ti)};
+  renderDay(ti>=0?ti:0);
+}
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===id));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+build();
+</script>
+</body>
+</html>
