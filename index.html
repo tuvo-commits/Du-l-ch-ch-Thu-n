@@ -13,6 +13,10 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
 header{background:var(--bg2);padding:20px 16px 12px;border-bottom:1px solid var(--line)}
 header h1{margin:0;font-size:24px;line-height:1.3}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.language:not([hidden]){display:inline-flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.language button{font:inherit;font-size:14px;font-weight:600;min-width:44px;min-height:40px;padding:4px 8px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer}
+.language button[aria-pressed=true]{background:var(--ink);color:#fff}
 header p{margin:4px 0 0;color:var(--mute)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:14px 4px;min-height:48px;cursor:pointer}
@@ -44,10 +48,10 @@ h3{font-size:17px;margin:0 0 6px}
 .dayhead h2{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{background:var(--bg2);border-radius:999px;padding:2px 12px;font-size:15px}
-.act{display:grid;grid-template-columns:44px 64px 1fr;gap:6px 8px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.act{display:grid;grid-template-columns:44px minmax(64px,110px) minmax(0,1fr);gap:6px 8px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
 .act:first-child{border-top:0}
 .ico{font-size:22px;line-height:1.4;text-align:center}
-.time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);padding-top:2px}
+.time{overflow-wrap:anywhere;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);padding-top:2px}
 .time.none{font-weight:400;color:var(--mute)}
 .place{display:block;color:var(--mute);font-size:15px}
 .rest{background:#eef4ec;margin:0 -16px;padding-left:16px;padding-right:16px;border-left:4px solid var(--acc)}
@@ -58,6 +62,20 @@ th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;verti
 th{color:var(--mute);font-weight:500;font-size:15px}
 td.r,th.r{text-align:right;white-space:nowrap}
 tr.tot td{font-weight:700;border-bottom:0;background:var(--bg2)}
+.stay-card p{margin:0 0 10px}
+.stay-prices{margin:13px 0}
+.stay-links{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:12px}
+.stay-routes small{display:block;color:var(--mute)}
+.stay-routes .distance{white-space:nowrap;font-weight:600}
+@media(max-width:460px){nav button{font-size:13px;line-height:1.3}
+.stay-prices{grid-template-columns:1fr}
+.stay-routes th,.stay-routes td{padding:8px 4px}
+.stay-routes{font-size:14px}}
+.cost-detail{margin-top:18px}
+.cost-detail summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+.cost-scroll{overflow-x:auto}
+.cost-scroll table{min-width:425px}
+.cost-scroll .cost-date{display:block;color:var(--mute);font-size:13px}
 .na{color:var(--mute);font-style:italic}
 ul{padding-left:20px;margin:6px 0}
 li{margin:6px 0}
@@ -77,81 +95,132 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 </head>
 <body>
 <header>
-  <h1>Family Trip 2027</h1>
-  <p>Lịch trình chuyến đi của gia đình</p>
+  <div class="header-row">
+    <h1>Family Trip 2027</h1>
+    <div id="language" class="language" role="group" aria-label="Ngôn ngữ" hidden>
+      <button type="button" data-lang="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <p data-translate>Lịch trình chuyến đi của gia đình</p>
 </header>
 <nav role="tablist" aria-label="Mục chính">
-  <button role="tab" data-tab="tq" aria-selected="true">Tổng quan</button>
-  <button role="tab" data-tab="lt" aria-selected="false">Lịch trình</button>
-  <button role="tab" data-tab="ln" aria-selected="false">Lưu ý</button>
+  <button role="tab" data-tab="tq" aria-selected="true" data-translate>Tổng quan</button>
+  <button role="tab" data-tab="lt" aria-selected="false" data-translate>Lịch trình</button>
+  <button role="tab" data-tab="luu-tru" aria-selected="false" data-translate>Thông tin lưu trú</button>
+  <button role="tab" data-tab="ln" aria-selected="false" data-translate>Lưu ý</button>
 </nav>
 <main>
 <section id="tq" class="on">
   <div class="card">
-    <h2>Chuyến đi gia đình</h2>
+    <h2 data-translate>Chuyến đi gia đình</h2>
     <div class="facts">
-      <div class="fact"><small>Khởi hành</small><b>23/01/2027</b></div>
-      <div class="fact"><small>Thành viên</small><b>5 người</b></div>
-      <div class="fact" style="grid-column:1/-1"><small>Tổng chi phí tạm tính</small><b id="topTotal"></b></div>
+      <div class="fact"><small data-translate>Khởi hành</small><b>23/01/2027</b></div>
+      <div class="fact"><small data-translate>Thành viên</small><b data-translate>5 người</b></div>
+      <div class="fact" style="grid-column:1/-1"><small data-translate>Tổng chi phí tạm tính</small><b id="topTotal"></b></div>
     </div>
-    <p class="mute" style="margin:10px 0 0">2 người 50 tuổi, 2 người 70 tuổi, 1 bé 2,5 tuổi.</p>
+    <p class="mute" style="margin:10px 0 0" data-translate>2 người 50 tuổi, 2 người 70 tuổi, 1 bé 2,5 tuổi.</p>
   </div>
   <div class="card">
-    <h2>Các chặng</h2>
+    <h2 data-translate>Các chặng</h2>
     <div class="leg" id="legs"></div>
   </div>
   <div class="card" id="todayCard"></div>
   <div class="card">
-    <h2>Lịch trình theo tour và ngày</h2>
+    <h2 data-translate>Lịch trình theo tour và ngày</h2>
     <div id="byTour"></div>
   </div>
   <div class="card">
-    <h2>Chi phí dự kiến</h2>
+    <h2 data-translate>Chi phí dự kiến</h2>
     <table id="costTable"></table>
     <p class="mute" id="costNote"></p>
+    <details class="cost-detail" open>
+      <summary data-translate>Chi phí chi tiết Nha Trang</summary>
+      <div class="cost-scroll">
+        <table id="nhaTrangCostTable"></table>
+      </div>
+      <p class="mute"><a data-translate href="https://docs.google.com/spreadsheets/d/1YetBBgjxnbPPU04lu6jwUodsKyRYADSx38EPUJzqzlw/edit#gid=127270201">Xem bảng chi phí trên Google Sheets</a></p>
+    </details>
   </div>
 </section>
 
 <section id="lt">
   <div class="card">
-    <h2>Chọn ngày</h2>
+    <h2 data-translate>Chọn ngày</h2>
     <div class="days" id="dayGrid"></div>
-    <div class="pager"><button id="prev">← Ngày trước</button><button id="next">Ngày sau →</button></div>
+    <div class="pager"><button id="prev" data-translate>← Ngày trước</button><button id="next" data-translate>Ngày sau →</button></div>
   </div>
   <div class="card" id="dayView"></div>
 </section>
 
+<section id="luu-tru">
+  <div class="card stay-card">
+    <h2>Citadines Bayfront Nha Trang</h2>
+    <p class="mute">62 Trần Phú, Nha Trang</p>
+    <h3 data-translate>2 căn One-Bedroom Ocean View With Balcony</h3>
+    <p data-translate>Mỗi căn 64 m², có một giường King, ban công nhìn biển, phòng khách, bếp riêng và phòng tắm riêng. Bạn đang chọn hai căn cùng hạng, mỗi căn một giường lớn.</p>
+    <p data-translate>Nhận phòng từ 15:00 ngày 26/01, trả phòng trước 12:00 ngày 01/02. Hỏi khách sạn về hai căn gần nhau và đặt nôi miễn phí cho bé theo yêu cầu trong báo giá.</p>
+    <div class="facts stay-prices">
+      <div class="fact"><small data-translate>Báo giá 5 đêm trong ảnh</small><b id="stayQuote"></b></div>
+      <div class="fact"><small data-translate>Ước tính tiền phòng 6 đêm</small><b id="stayEstimate"></b></div>
+    </div>
+    <p class="mute" data-translate>56.586.600 ₫ cho hai căn, gồm thuế và phí. Gói đang chọn ghi bữa sáng 280.000 ₫ là tùy chọn và hủy miễn phí trước 26/01/2027.</p>
+    <p class="alert" data-translate>Lịch 26/01–01/02 có 6 đêm. Ước tính lấy giá 5 đêm chia 5 rồi nhân 6. Cần kiểm tra giá 6 đêm và điều kiện hủy khi đặt.</p>
+    <div class="stay-links">
+      <a data-translate href="https://www.discoverasr.com/en/citadines/vietnam/citadines-bayfront-nha-trang/one-bedroom-ocean-view-with-balcony">Hạng phòng chính thức</a>
+      <a data-translate href="https://www.booking.com/hotel/vn/citadines-bayfront-nha-trang-nha-trang.vi.html">Xem trên Booking.com</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2 data-translate>Khoảng cách từ Citadines Bayfront</h2>
+    <p class="mute" data-translate>Quãng đường một chiều để dự trù. Các số theo khu trung tâm được làm tròn. Với điểm trên đảo, khoảng cách tính đến ga cáp treo hoặc bến tàu trên đất liền.</p>
+    <table class="stay-routes" id="stayRoutes"></table>
+    <details class="cost-detail">
+      <summary data-translate>Nguồn khoảng cách</summary>
+      <div class="stay-links">
+        <a data-translate href="https://www.discoverasr.com/vi/citadines/vietnam/citadines-bayfront-nha-trang">Khách sạn và ga</a>
+        <a data-translate href="https://global.almosafer.com/en/hotel/details/atg/citadines-bayfront-nha-trang-1517010?lang=en">Vị trí quanh khách sạn</a>
+        <a data-translate href="https://vinpearl.com/vi/cap-treo-vinpearl-nha-trang-trai-nghiem-du-khach-khong-nen-bo-lo">Ga cáp treo</a>
+        <a data-translate href="https://galina.vn/tong-hop-cac-ben-cang-di-dao-tai-nha-trang-vi-tri-lo-trinh-chi-tiet-cho-du-khach">Bến đi đảo</a>
+        <a data-translate href="https://www.i-resort.vn/cam-nang-kinh-nghiem-tam-bun-tai-i-resort">I-Resort</a>
+        <a data-translate href="https://dulichso.khanhhoa.gov.vn/article/lang-nghe-truong-son-diem-hen-van-hoa-doc-dao-it-nguoi-biet-o-nha-trang-57b">Làng nghề Trường Sơn</a>
+        <a data-translate href="https://www.nhatrangreview.info/nha-trang/nha-hang-nha-trang-xua.html">Nha Trang Xưa</a>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section id="ln">
-  <div class="card"><h2>Ngày cần chú ý</h2><div id="early"></div></div>
+  <div class="card"><h2 data-translate>Ngày cần chú ý</h2><div id="early"></div></div>
   <div class="card">
-    <h2>Chuẩn bị</h2>
+    <h2 data-translate>Chuẩn bị</h2>
     <ul>
-      <li>Chuẩn bị thuốc cá nhân của từng người.</li>
-      <li>Chuẩn bị đồ dùng cho bé: quần áo, đồ ăn nhẹ, nước, đồ chơi.</li>
+      <li data-translate>Chuẩn bị thuốc cá nhân của từng người.</li>
+      <li data-translate>Chuẩn bị đồ dùng cho bé: quần áo, đồ ăn nhẹ, nước, đồ chơi.</li>
     </ul>
   </div>
   <div class="card">
-    <h2>Cần xác nhận với công ty du lịch</h2>
+    <h2 data-translate>Cần xác nhận với công ty du lịch</h2>
     <ul>
-      <li>Giá cho trẻ em (bé 2,5 tuổi).</li>
-      <li>Cách xếp phòng cho 5 người.</li>
-      <li>Các khoản chưa bao gồm trong giá tour.</li>
-      <li>Giá tour Củ Chi cho đúng ngày đi.</li>
+      <li data-translate>Giá cho trẻ em (bé 2,5 tuổi).</li>
+      <li data-translate>Cách xếp phòng cho 5 người.</li>
+      <li data-translate>Các khoản chưa bao gồm trong giá tour.</li>
+      <li data-translate>Giá tour Củ Chi cho đúng ngày đi.</li>
     </ul>
   </div>
   <div class="card">
-    <h2>Cách đọc lịch</h2>
+    <h2 data-translate>Cách đọc lịch</h2>
     <ul>
-      <li>Hoạt động nào nguồn chỉ ghi sáng, trưa, chiều hoặc tối thì giữ nguyên như vậy, không tự đặt giờ.</li>
-      <li>Các hoạt động ghi "tự túc" hoặc "tự do" là không nằm trong chương trình chính thức của tour.</li>
-      <li>Phần nghỉ ngơi được tô nền xanh nhạt để dễ nhận ra.</li>
-      <li>Dòng nền vàng là lưu ý dành cho người lớn tuổi và trẻ nhỏ.</li>
+      <li data-translate>Hoạt động nào nguồn chỉ ghi sáng, trưa, chiều hoặc tối thì giữ nguyên như vậy, không tự đặt giờ.</li>
+      <li data-translate>Các hoạt động ghi "tự túc" hoặc "tự do" là không nằm trong chương trình chính thức của tour.</li>
+      <li data-translate>Phần nghỉ ngơi được tô nền xanh nhạt để dễ nhận ra.</li>
+      <li data-translate>Dòng nền vàng là lưu ý dành cho người lớn tuổi và trẻ nhỏ.</li>
     </ul>
   </div>
   <div class="card" id="mismatch"></div>
 </section>
 </main>
-<footer>Dữ liệu lấy từ bảng lịch tổng (tab Trang tính7). Đây là bản dữ liệu nhúng sẵn, cần cập nhật lại khi bảng nguồn thay đổi.</footer>
+<footer><span data-translate>Lịch Nha Trang 26/01–01/02/2027 được cập nhật theo bảng lịch trình.</span> <a data-translate href="https://docs.google.com/spreadsheets/d/1YetBBgjxnbPPU04lu6jwUodsKyRYADSx38EPUJzqzlw/edit#gid=127270200">Xem bảng nguồn</a> · <a data-translate href="https://newlifetravel.vn/tour-4-dao-nha-trang/">Tour 4 đảo New Life Travel</a></footer>
 
 <script>
 const DAYS=[
@@ -173,55 +242,51 @@ const DAYS=[
 ["Củ Chi","","Chui thử vào đoạn hầm ngầm","Hầm hẹp, cân nhắc với hai cụ 70 tuổi và bé 2,5 tuổi; có thể chỉ đi bên ngoài"],
 ["TP.HCM","15:00","Kết thúc tour, xe đưa đoàn về lại khách sạn ở TP.HCM",""]]},
 {d:"26/01/2027",w:"Thứ Ba",l:"19/12",rows:[
-["Cam Ranh","08:00","Xe và HDV đón đoàn tại sân bay Cam Ranh, về thành phố Nha Trang",""],
-["Nha Trang","11:30","Ăn trưa tại Nhà hàng Bờ Biển Vàng",""],
-["Nha Trang","12:30","Nhận phòng khách sạn 4 sao sát biển, nghỉ ngơi",""],
-["Nha Trang","14:00","Tự do dạo công viên bờ biển Trần Phú, tắm biển",""],
-["Nha Trang","18:00","Ăn tối buffet tại Nhà hàng Nha Trang Xưa",""],
-["Nha Trang","20:00","Xe đưa về khách sạn, tự do dạo phố biển, chợ đêm hoặc cà phê ngắm biển",""]]},
+["TP.HCM → Cam Ranh", "Theo giờ bay", "Bay từ TP.HCM (sân bay Tân Sơn Nhất) đến sân bay Cam Ranh.", "Giờ cất cánh và hạ cánh theo vé máy bay."],
+["Cam Ranh → Nha Trang", "Sau khi hạ cánh", "Đi xe 7 chỗ từ sân bay Cam Ranh về nơi lưu trú tại Nha Trang. Ăn trưa nhẹ nếu phù hợp với giờ đến.", "Ước 45–60 phút từ sân bay đến trung tâm. Hỏi xe có ghế trẻ em."],
+["Khánh Hòa", "15:00–17:30", "Nhận phòng tại Citadines Bayfront từ 15:00, nghỉ ngơi và cho bé ngủ bù sau chặng di chuyển.", "Khung giờ gợi ý. Nếu đến sớm, có thể gửi hành lý."],
+["Khánh Hòa", "18:00–19:00", "Ăn tối gần khách sạn hoặc khu Trần Phú. Có thể chọn bún cá, cơm hoặc hải sản.", "Chọn quán có ghế tựa và món nóng, dễ ăn cho bé."],
+["Khánh Hòa", "19:00–20:00", "Dạo công viên bờ biển Trần Phú, Quảng trường 2/4 và Tháp Trầm Hương.", "Đi đoạn ngắn, nghỉ ghế dọc đường. Trời mưa thì ăn tối gần nơi lưu trú."]]},
 {d:"27/01/2027",w:"Thứ Tư",l:"20/12",rows:[
-["Nha Trang","07:00","Ăn sáng buffet tại khách sạn",""],
-["Nha Trang","08:00","Xe đưa ra Cảng Vĩnh Trường, lên cano cao tốc",""],
-["Vịnh Nha Trang","09:30","Bãi Tranh: tắm biển, thư giãn; trò chơi thể thao biển (tự túc)",""],
-["Vịnh Nha Trang","11:30","Ăn trưa hải sản tại nhà hàng nổi Làng Chài",""],
-["Vịnh Nha Trang","13:00","Đảo Hòn Tằm: tắm bùn khoáng nóng, hồ bơi vô cực",""],
-["Nha Trang","15:00","Cano về đất liền, xe đưa về khách sạn",""],
-["Nha Trang","18:00","Ăn tối tại Nhà hàng Làng Ngon",""],
-["Nha Trang","20:00","Tự do dạo phố biển, chợ đêm",""]]},
+["Khánh Hòa", "08:00–09:15", "Ăn sáng, đi xe đến ga cáp treo Vinpearl, qua Hòn Tre vào VinWonders.", "Vé tiêu chuẩn gồm cáp treo hai chiều. Bé 85 cm miễn phí nếu dưới 100 cm tại cổng. Hai khách 70 tuổi mang giấy tờ để mua vé cao tuổi."],
+["Khánh Hòa", "09:15–10:45", "Tham quan King’s Garden, chọn vài điểm xem thú và chụp ảnh gia đình.", "Đi từng đoạn và nghỉ khi cần. Có thể dùng xe đẩy gọn."],
+["Khánh Hòa", "11:00–11:40", "Tham quan thủy cung Sea World, xem Nàng Tiên Cá lúc 11:00 nếu suất diễn phù hợp.", "Kiểm tra bảng giờ tại cổng. Nếu lỡ suất, vẫn tham quan thủy cung."],
+["Khánh Hòa", "11:45–13:45", "Ăn trưa và dành thời gian cho bé ngủ, hai bác nghỉ ở khu có chỗ ngồi.", "Vé tiêu chuẩn không bao gồm bữa ăn."],
+["Khánh Hòa", "14:00–16:30", "Dạo World Garden hoặc chọn khu gia đình tùy sức. Có thể xem show chim lúc 15:30.", "Theo bảng giới hạn chiều cao từng trò. Cho bé tham gia các điểm tham quan nhẹ."],
+["Khánh Hòa", "17:15–18:45", "Ăn tối sớm, xem nhạc nước 18:30 nếu gia đình còn sức.", "Có thể về đất liền sau nhạc nước nếu bé buồn ngủ."],
+["Khánh Hòa", "19:30–20:10", "Tata Show, sau đó đi cáp treo về đất liền.", "Tùy chọn vì có âm thanh lớn. Xác nhận lịch show và giờ cáp treo chuyến cuối."]]},
 {d:"28/01/2027",w:"Thứ Năm",l:"21/12",rows:[
-["Nha Trang","07:00","Ăn sáng buffet tại khách sạn",""],
-["Nha Trang","08:15","Ra cảng, cáp treo vượt biển (hoặc cano) sang đảo Hòn Tre – VinWonders",""],
-["Hòn Tre","09:00","Adventure Land: trò chơi cảm giác mạnh",""],
-["Hòn Tre","10:30","King's Garden (vườn thú), World Garden, Sky Wheel",""],
-["Hòn Tre","11:45","Ăn trưa buffet tại Nhà hàng Sea Coral",""],
-["Hòn Tre","13:30","Sea World: thủy cung, Water World, show Nàng tiên cá",""],
-["Hòn Tre","15:30","Vinpearl Harbour: tham quan, mua sắm",""],
-["Hòn Tre","17:30","Ăn tối tại nhà hàng bên đảo Vinpearl / Vinpearl Harbour",""],
-["Hòn Tre","19:00","Xem Nhạc Nước và Tata Show",""],
-["Nha Trang","20:30","Cáp treo về đất liền, xe đưa về khách sạn",""]]},
+["I-Resort", "09:00–11:30", "Đi I-Resort tắm khoáng nóng và thư giãn.", "Chọn vé suối khoáng. Giá công bố 200.000 ₫/người lớn. Hỏi I-Resort về giá và khu vực phù hợp cho bé."],
+["Nha Trang", "12:00–13:00", "Ăn trưa gần Citadines Bayfront.", ""],
+["Citadines Bayfront", "13:30–17:00", "Về căn hộ nghỉ cả buổi chiều để bé ngủ trưa và người lớn nghỉ ngơi.", ""],
+["Nha Trang", "18:00", "Ăn tối gần khách sạn.", ""]]},
 {d:"29/01/2027",w:"Thứ Sáu",l:"22/12",rows:[
-["Nha Trang","06:30","Ăn sáng tại khách sạn",""],
-["Nha Trang","08:00","Xe và HDV đón đoàn khởi hành đi Ninh Thuận",""],
-["Ninh Thuận","10:00","Đồng Cừu Suối Tiên: check-in cùng đàn cừu",""],
-["Ninh Thuận","11:00","Đèo Bình Tiên – Vĩnh Hy: ngắm cung đường đèo ven biển",""],
-["Ninh Thuận","11:30","Ăn trưa hải sản tại Resort Vĩnh Hy, nghỉ ngơi",""],
-["Ninh Thuận","13:15","Vườn Nho Thái An: hái nho, thưởng thức mật nho, rượu nho",""],
-["Ninh Thuận","14:30","Hang Rái (Vườn Quốc gia Núi Chúa): bãi san hô cổ, thác nước trên biển",""],
-["Nha Trang","15:30","Xe đưa về khách sạn nghỉ ngơi",""],
-["Nha Trang","18:00","Ăn tối tại Nhà hàng Cơm Niêu Bờ Biển Vàng",""],
-["Nha Trang","19:30","Tự do dạo phố biển, chợ đêm hoặc nghỉ ngơi",""]]},
-{d:"30/01/2027",w:"Thứ Bảy",l:"23/12",rows:[
-["Nha Trang","06:30","Ăn sáng buffet, làm thủ tục trả phòng, gửi hành lý tại lễ tân",""],
-["Nha Trang","08:00","Xe và HDV đón đoàn, bắt đầu City Tour",""],
-["Nha Trang","08:30","Tháp Bà Ponagar",""],
-["Nha Trang","09:15","Danh thắng Hòn Chồng, nghe nhạc dân tộc tại Hội quán Vịnh Nha Trang",""],
-["Nha Trang","10:00","Nhà thờ Đá (Nhà thờ Chánh Tòa Kito)",""],
-["Nha Trang","10:30","Chùa Long Sơn, tượng Kim Thân Phật Tổ",""],
-["Nha Trang","11:30","Ăn trưa nem nướng Ninh Hòa tại Nhà hàng Đặng Văn Quyên",""],
-["Nha Trang","13:00","Ghé siêu thị đặc sản Khánh Hòa mua quà (yến sào, chả cá, hải sản khô)",""],
-["Cam Ranh","","Kết thúc tour, xe tiễn ra sân bay Cam Ranh / bến xe / điểm hẹn",""]]},
-{d:"31/01/2027",w:"Chủ nhật",l:"24/12",rows:[]},
-{d:"01/02/2027",w:"Thứ Hai",l:"25/12",rows:[]},
+["Làng nghề Trường Sơn", "09:00–10:30", "Ghé Làng nghề Trường Sơn, số 8 Trường Sơn. Xem nghệ nhân đan lát, làm tranh cát hoặc nặn tò he nếu có trong ngày.", "Dành khoảng 60–90 phút. Hỏi trước lịch hoạt động và vé cho bé."],
+["Citadines Bayfront", "11:30–16:30", "Ăn trưa rồi về căn hộ nghỉ và cho bé ngủ trưa.", ""],
+["Nha Trang Xưa", "17:30–19:00", "Ăn tối tại Nha Trang Xưa, số 30 Thái Thông. Nếu đến sớm, có thể đi dạo trong khuôn viên.", "Hỏi giá bữa tối và đặt bàn cho 4 người lớn, 1 bé."],
+["Nha Trang Xưa", "19:00–19:30", "Tùy chọn xem show ngoài trời Ánh Sáng Huyền Thoại nếu cả nhà còn sức.", "Giờ tham khảo theo công bố. Xác nhận suất 29/01 và hỏi nơi tổ chức về quy định cho bé 2,5 tuổi trước khi mua vé."]]},
+{d:"30/01/2027",w:"Thứ Bảy",l:"23/12",tourUrl:"https://newlifetravel.vn/tour-4-dao-nha-trang/",rows:[
+["Citadines Bayfront", "07:00–07:30", "Xe New Life Travel đón tại khách sạn.", "Xác nhận giờ đón, bến xuất phát và áo phao đúng cỡ cho bé 85 cm."],
+["Vịnh Nha Trang", "08:30", "Lên cano cao tốc đi qua vịnh Nha Trang.", ""],
+["Bãi Tranh", "09:00", "Dạo bãi biển, chụp ảnh hoặc nghỉ dưới bóng mát.", "Các trò chơi dưới nước và lặn có bình dưỡng khí tính phí riêng."],
+["Làng Chài", "11:00", "Tham quan Làng Chài và ăn trưa hải sản theo thực đơn của tour.", "Hỏi hãng về suất ăn riêng cho bé nếu cần."],
+["Bãi Sỏi", "13:00", "Thư giãn ở Bãi Sỏi.", ""],
+["Thủy cung Trí Nguyên", "14:30", "Tham quan thủy cung và xem các loài sinh vật biển.", ""],
+["Nha Trang", "15:00", "Cano về đất liền, xe đưa cả nhà về khách sạn.", "15:00 là giờ cano khởi hành về đất liền theo lịch công bố. Xác nhận giờ thực tế cho ngày 30/01."]]},
+{d:"31/01/2027",w:"Chủ nhật",l:"24/12",rows:[
+["Citadines Bayfront", "Sáng", "Ăn sáng thong thả và nghỉ tại Citadines Bayfront.", ""],
+["Nha Trang", "11:30–14:30", "Ăn trưa gần khách sạn, rồi về cho bé ngủ trưa trước chuyến du thuyền.", ""],
+["Khánh Hòa", "15:35–16:30", "Cả nhà đi xe đến cảng thủy nội địa Vĩnh Trường, chuyển tàu nhỏ để lên Emperor Cruises.", "Xác nhận giờ đón, cách hỗ trợ hai bác khi sang tàu, áo phao cho bé và giá cho bé."],
+["Khánh Hòa", "16:30–18:00", "Du thuyền đi qua vịnh, ngắm cảnh và hoàng hôn nếu trời quang.", "Bé ở cạnh người lớn. Có thể ngồi trong khoang nếu trời gió."],
+["Khánh Hòa", "18:00–20:00", "Ăn tối, nghe nhạc và ngắm Nha Trang lên đèn. Sau 20:00 về cảng và lên xe.", "Hỏi trước về món ăn cho bé. Nếu tàu hủy, chuyển sang ăn tối nhà hàng ven biển."]]},
+{d:"01/02/2027",w:"Thứ Hai",l:"25/12",rows:[
+["Khánh Hòa", "08:00–09:00", "Tháp Bà Pô Nagar. Tham quan khu tháp Chăm vào buổi sáng.", "Có bậc thang. Người cần nghỉ có thể chờ ở phần sân tiếp cận được."],
+["Khánh Hòa", "09:15–10:00", "Hòn Chồng. Ngắm bờ biển và chụp ảnh từ lối tham quan.", "Bé và hai bác ưu tiên lối bằng, tránh leo đá."],
+["Khánh Hòa", "10:30–11:15", "Chợ Đầm. Xem đặc sản hoặc mua quà, ưu tiên đi một tầng.", "Nếu tàu khởi hành sớm, rút ngắn hoặc bỏ qua phiên chợ."],
+["Khánh Hòa", "11:30–14:00", "Ăn trưa và nghỉ. Sắp xếp trả phòng, gửi hoặc lấy hành lý theo giờ tàu.", "Citadines Bayfront trả phòng trước 12:00. Hỏi khách sạn về gửi hành lý nếu đi tham quan trước khi ra ga."],
+["Khánh Hòa", "14:15–15:45", "Bảo tàng Hải dương học, số 1 Cầu Đá. Xem khu bể cá và mẫu vật tiêu biểu.", "Giờ công bố 06:00–18:00 hằng ngày. Vé người lớn 40.000 đ, trẻ dưới 6 tuổi miễn phí."],
+["Khánh Hòa", "16:15–17:15", "Nếu còn sức, chọn Chùa Long Sơn (tham quan sân dưới) hoặc Nhà thờ Chánh tòa (xem bên ngoài nếu có lễ).", "Chỉ ghé nếu còn đủ thời gian lấy hành lý và ra ga Nha Trang."],
+["Nha Trang → Đà Nẵng", "Theo giờ tàu", "Ra ga Nha Trang và đi tàu hỏa đến Đà Nẵng.", "Giờ tàu khởi hành và đến ga Đà Nẵng theo vé. Nếu tàu chạy sớm, rút bớt các điểm tham quan để kịp ra ga."]]},
 {d:"02/02/2027",w:"Thứ Ba",l:"26/12",rows:[]},
 {d:"03/02/2027",w:"Thứ Tư",l:"27/12",rows:[]},
 {d:"04/02/2027",w:"Thứ Năm",l:"28/12",rows:[]},
@@ -236,30 +301,566 @@ const DAYS=[
 {d:"13/02/2027",w:"Thứ Bảy",l:"08/01",rows:[["","11:55","Khởi hành từ HCM",""]]}
 ];
 DAYS[0].tag="plane";DAYS[21].tag="plane";
-for(let i=8;i<=15;i++)DAYS[i].tag="tet";DAYS[20].tag="hcm";
-const SUM={"24/01/2027":"Dinh Độc Lập, Bảo tàng Chứng tích Chiến tranh, Bảo tàng TP.HCM","25/01/2027":"Địa đạo Củ Chi","26/01/2027":"Đón tại sân bay Cam Ranh, nhận phòng, buffet Nha Trang Xưa","27/01/2027":"3 đảo VIP, tắm bùn Hòn Tằm","28/01/2027":"VinWonders, Vinpearl Harbour","29/01/2027":"Đồng Cừu, Vĩnh Hy, Hang Rái, Vườn Nho","30/01/2027":"City tour Nha Trang, tiễn đoàn","08/02/2027":"Đồng Tháp (Gáo Giồng), Châu Đốc","09/02/2027":"Núi Sam, Trà Sư, Hà Tiên","10/02/2027":"Chùa Hang, Hòn Phụ Tử, Rạch Giá, Cần Thơ, du thuyền","11/02/2027":"Chợ nổi Cái Răng, Mỹ Khánh, về TP.HCM"};
+for(let i=10;i<=15;i++)DAYS[i].tag="tet";DAYS[20].tag="hcm";
+const SUM={
+  "24/01/2027": "Dinh Độc Lập, Bảo tàng Chứng tích Chiến tranh, Bảo tàng TP.HCM",
+  "25/01/2027": "Địa đạo Củ Chi",
+  "26/01/2027": "Bay đến Cam Ranh, về Nha Trang nghỉ",
+  "27/01/2027": "VinWonders Nha Trang",
+  "28/01/2027": "Tắm khoáng I-Resort và nghỉ",
+  "29/01/2027": "Làng nghề Trường Sơn và ăn tối ở Nha Trang Xưa",
+  "30/01/2027": "Tour 4 đảo · New Life Travel",
+  "31/01/2027": "Nghỉ ở Citadines và đi du thuyền Emperor",
+  "01/02/2027": "Tham quan Nha Trang, đi tàu đến Đà Nẵng",
+  "08/02/2027": "Đồng Tháp (Gáo Giồng), Châu Đốc",
+  "09/02/2027": "Núi Sam, Trà Sư, Hà Tiên",
+  "10/02/2027": "Chùa Hang, Hòn Phụ Tử, Rạch Giá, Cần Thơ, du thuyền",
+  "11/02/2027": "Chợ nổi Cái Răng, Mỹ Khánh, về TP.HCM"
+};
 const GROUPS=[
  {n:"Ngày bắt đầu",s:"Di chuyển bằng máy bay",r:[0,0]},
  {n:"TP.HCM – Củ Chi",s:"24–25/01/2027",r:[1,2]},
- {n:"Nha Trang – Ninh Thuận",s:"26–30/01/2027",r:[3,7]},
- {n:"Nghỉ Tết",s:"31/01 – 07/02/2027",r:[8,15]},
+ {n:"Nha Trang",s:"26/01 – 01/02/2027",r:[3,9]},
+ {n:"Nghỉ Tết",s:"02–07/02/2027",r:[10,15]},
  {n:"Miền Tây – Châu Đốc, Hà Tiên, Cần Thơ",s:"08–11/02/2027 (4 ngày 3 đêm)",r:[16,19]},
  {n:"Nghỉ ở TP.HCM",s:"12/02/2027",r:[20,20]},
  {n:"Ngày kết thúc",s:"Di chuyển bằng máy bay",r:[21,21]}
 ];
 const LEGS=[
  {n:"TP.HCM – Củ Chi",t:"23–25/01/2027",from:0},
- {n:"Nha Trang – Ninh Thuận",t:"26–30/01/2027",from:3},
+ {n:"Nha Trang",t:"26/01 – 01/02/2027",from:3},
  {n:"Miền Tây",t:"Châu Đốc – Hà Tiên – Cần Thơ, 4 ngày 3 đêm, 08–11/02/2027",from:16}
 ];
+const STAY={quote:56586600,quotedNights:5,nights:6};
+const stayEstimate=Math.round(STAY.quote*STAY.nights/STAY.quotedNights);
+const STAY_ROUTES=[
+  [
+    "26/01",
+    "Bãi biển Trần Phú",
+    "≈ 0,05 km",
+    "Bãi biển Nha Trang đối diện 62 Trần Phú",
+    "walking"
+  ],
+  [
+    "26/01",
+    "Quảng trường 2/4 và Tháp Trầm Hương",
+    "≈ 0,3–0,7 km",
+    "Quảng trường 2 Tháng 4 Nha Trang",
+    "walking"
+  ],
+  [
+    "26/01",
+    "Sân bay Cam Ranh",
+    "≈ 34,5 km",
+    "Cam Ranh International Airport",
+    "driving"
+  ],
+  [
+    "27/01",
+    "Ga cáp treo Vinpearl • VinWonders / Harbour",
+    "≈ 4–5 km",
+    "Ga cáp treo Vinpearl Nha Trang",
+    "driving"
+  ],
+  [
+    "28/01",
+    "I-Resort • tắm khoáng nóng",
+    "≈ 4–5 km",
+    "I-Resort Nha Trang",
+    "driving"
+  ],
+  [
+    "29/01",
+    "Làng nghề Trường Sơn",
+    "≈ 4–5 km",
+    "Làng nghề Trường Sơn 8 Trường Sơn Nha Trang",
+    "driving"
+  ],
+  [
+    "29/01",
+    "Nha Trang Xưa • ăn tối và show tùy chọn",
+    "≈ 4 km",
+    "Nha Trang Xưa 30 Thái Thông Nha Trang",
+    "driving"
+  ],
+  [
+    "31/01",
+    "Cảng du lịch Vĩnh Trường • du thuyền Emperor",
+    "≈ 5–6 km",
+    "Cảng du lịch Nha Trang Vĩnh Trường Võ Thị Sáu",
+    "driving"
+  ],
+  [
+    "01/02",
+    "Tháp Bà Pô Nagar",
+    "≈ 5 km",
+    "Tháp Bà Ponagar Nha Trang",
+    "driving"
+  ],
+  [
+    "01/02",
+    "Hòn Chồng",
+    "≈ 5–6 km",
+    "Danh thắng Hòn Chồng Nha Trang",
+    "driving"
+  ],
+  [
+    "01/02",
+    "Chợ Đầm",
+    "≈ 2,6 km",
+    "Chợ Đầm Nha Trang",
+    "driving"
+  ],
+  [
+    "01/02",
+    "Bảo tàng Hải dương học",
+    "≈ 6 km",
+    "Bảo tàng Hải dương học 1 Cầu Đá Nha Trang",
+    "driving"
+  ],
+  [
+    "01/02",
+    "Chùa Long Sơn",
+    "≈ 3,1 km",
+    "Chùa Long Sơn Nha Trang",
+    "driving"
+  ],
+  [
+    "01/02",
+    "Nhà thờ Đá",
+    "≈ 2,1 km",
+    "Nhà thờ Chánh tòa Nha Trang",
+    "driving"
+  ],
+  [
+    "01/02",
+    "Ga Nha Trang • tàu đi Đà Nẵng",
+    "≈ 1,5–2 km",
+    "Ga Nha Trang",
+    "driving"
+  ]
+];
+const NHA_TRANG_COST=[
+  ["26/01", "Vé máy bay TP.HCM → Cam Ranh", 5, null],
+  ["27/01", "VinWonders – vé 2 khách 50 tuổi", 2, 1030000],
+  ["27/01", "VinWonders – vé 2 khách 70 tuổi", 2, 800000],
+  ["28/01", "Vé tắm khoáng I-Resort · người lớn", 4, 200000],
+  ["29/01", "Làng nghề Trường Sơn · vé người lớn tạm tính mức cao", 4, 80000],
+  ["29/01", "Ăn tối ở Nha Trang Xưa", null, null],
+  ["29/01", "Show Ánh Sáng Huyền Thoại (tùy chọn)", null, null],
+  ["30/01", "Tour 4 đảo New Life Travel · ghép đoàn, người lớn", 4, 790000],
+  ["30/01", "Tour 4 đảo New Life Travel · bé dưới 1 m", 1, 0],
+  ["31/01", "Emperor hoàng hôn và ăn tối", 4, 1540000],
+  ["01/02", "Bảo tàng Hải dương học", 4, 40000],
+  ["01/02", "Tháp Bà Pô Nagar và Hòn Chồng", null, null],
+  ["01/02", "Vé tàu Nha Trang → Đà Nẵng", null, null],
+  ["Cả chuyến", "Vé/phí riêng của bé cần xác nhận", null, null],
+  ["Cả chuyến", "Ăn uống ngoài tour, xe và chi phí khác", null, null]
+];
 const COST=[
- ["Tour Nha Trang 5N4Đ",23000000],["Tour Củ Chi",1615900],["Tour Hà Tiên – Cần Thơ 4N3Đ",22500000],
+ ["Hoạt động tại Nha Trang (26/01–01/02)",NHA_TRANG_COST.reduce((total,row)=>total+(row[3]===null?0:row[2]*row[3]),0)],["Citadines Bayfront · 2 căn, 6 đêm ước tính",stayEstimate],["Tour Củ Chi",1615900],["Tour Hà Tiên – Cần Thơ 4N3Đ",18000000],
  ["Vé tham quan 24/01",null],["Ăn uống, đi lại, khách sạn 23–25/01",null],["Chi phí khác",null]
 ];
+const EN={
+  "Xe New Life Travel đón tại khách sạn.": "New Life Travel picks the family up at the hotel.",
+  "Xác nhận giờ đón, bến xuất phát và áo phao đúng cỡ cho bé 85 cm.": "Confirm pickup time, the departure pier and a life jacket sized for the 85 cm toddler.",
+  "Vịnh Nha Trang": "Nha Trang Bay",
+  "Lên cano cao tốc đi qua vịnh Nha Trang.": "Board the speedboat for a ride across Nha Trang Bay.",
+  "Dạo bãi biển, chụp ảnh hoặc nghỉ dưới bóng mát.": "Walk along the beach, take photos or relax in the shade.",
+  "Các trò chơi dưới nước và lặn có bình dưỡng khí tính phí riêng.": "Water sports and scuba diving cost extra.",
+  "Làng Chài": "Fishing village",
+  "Tham quan Làng Chài và ăn trưa hải sản theo thực đơn của tour.": "Visit the fishing village and enjoy the seafood lunch included in the tour.",
+  "Thư giãn ở Bãi Sỏi.": "Relax at Bãi Sỏi Beach.",
+  "Thủy cung Trí Nguyên": "Trí Nguyên Aquarium",
+  "Tham quan thủy cung và xem các loài sinh vật biển.": "Visit the aquarium and see its marine life.",
+  "Cano về đất liền, xe đưa cả nhà về khách sạn.": "Take the speedboat back to the mainland and transfer to the hotel.",
+  "15:00 là giờ cano khởi hành về đất liền theo lịch công bố. Xác nhận giờ thực tế cho ngày 30/01.": "The published 15:00 time is the speedboat departure for the mainland. Confirm the time for 30 January.",
+  "Lịch trình chuyến đi của gia đình": "Our family trip itinerary",
+  "Mục chính": "Main sections",
+  "Tổng quan": "Overview",
+  "Lịch trình": "Itinerary",
+  "Lưu ý": "Travel notes",
+  "Chuyến đi gia đình": "Family trip",
+  "Khởi hành": "Departure",
+  "Thành viên": "Travelers",
+  "5 người": "5 people",
+  "Tổng chi phí tạm tính": "Estimated total cost",
+  "2 người 50 tuổi, 2 người 70 tuổi, 1 bé 2,5 tuổi.": "Two 50-year-olds, two 70-year-olds and one 2.5-year-old.",
+  "Các chặng": "Trip legs",
+  "Lịch trình theo tour và ngày": "Itinerary by tour and day",
+  "Chi phí dự kiến": "Estimated costs",
+  "Chọn ngày": "Choose a date",
+  "← Ngày trước": "← Previous day",
+  "Ngày sau →": "Next day →",
+  "Ngày cần chú ý": "Days to keep in mind",
+  "Chuẩn bị": "What to pack",
+  "Chuẩn bị thuốc cá nhân của từng người.": "Pack each traveler's personal medications.",
+  "Chuẩn bị đồ dùng cho bé: quần áo, đồ ăn nhẹ, nước, đồ chơi.": "Pack clothes, snacks, water and toys for the toddler.",
+  "Cần xác nhận với công ty du lịch": "Confirm with the tour operator",
+  "Giá cho trẻ em (bé 2,5 tuổi).": "Child pricing for the 2.5-year-old.",
+  "Cách xếp phòng cho 5 người.": "Room arrangements for five people.",
+  "Các khoản chưa bao gồm trong giá tour.": "Costs excluded from the tour price.",
+  "Giá tour Củ Chi cho đúng ngày đi.": "The Củ Chi tour price for the selected date.",
+  "Cách đọc lịch": "How to read the itinerary",
+  "Hoạt động nào nguồn chỉ ghi sáng, trưa, chiều hoặc tối thì giữ nguyên như vậy, không tự đặt giờ.": "If the source lists only morning, midday, afternoon or evening, the itinerary uses the same time of day.",
+  "Các hoạt động ghi \"tự túc\" hoặc \"tự do\" là không nằm trong chương trình chính thức của tour.": "Activities marked as free time or at your own expense are outside the official tour itinerary.",
+  "Phần nghỉ ngơi được tô nền xanh nhạt để dễ nhận ra.": "Rest breaks have a light green background.",
+  "Dòng nền vàng là lưu ý dành cho người lớn tuổi và trẻ nhỏ.": "A yellow background highlights notes for older adults and young children.",
+  "Lịch Nha Trang 26/01–01/02/2027 được cập nhật theo bảng lịch trình.": "The Nha Trang itinerary for 26 January–1 February 2027 was updated from the source spreadsheet.",
+  "Thứ Hai": "Monday",
+  "Thứ Ba": "Tuesday",
+  "Thứ Tư": "Wednesday",
+  "Thứ Năm": "Thursday",
+  "Thứ Sáu": "Friday",
+  "Thứ Bảy": "Saturday",
+  "Chủ nhật": "Sunday",
+  "Sáng": "Morning",
+  "Chiều": "Afternoon",
+  "Tối": "Evening",
+  "TP.HCM": "Ho Chi Minh City",
+  "Vịnh Nha Trang": "Nha Trang Bay",
+  "Hòn Tre": "Hòn Tre Island",
+  "Tịnh Biên - Nhà Bàng": "Tịnh Biên – Nhà Bàng",
+  "Rừng tràm Trà Sư": "Trà Sư Melaleuca Forest",
+  "Trên đường về": "On the way back",
+  "Ngày bắt đầu": "Departure day",
+  "Ngày kết thúc": "Final day",
+  "Di chuyển bằng máy bay": "Air travel",
+  "Nghỉ Tết": "Tết holiday break",
+  "Nghỉ ở TP.HCM": "Free day in Ho Chi Minh City",
+  "TP.HCM – Củ Chi": "Ho Chi Minh City – Củ Chi",
+  "Miền Tây – Châu Đốc, Hà Tiên, Cần Thơ": "Mekong Delta – Châu Đốc, Hà Tiên and Cần Thơ",
+  "Miền Tây": "Mekong Delta",
+  "08–11/02/2027 (4 ngày 3 đêm)": "08–11/02/2027 (4 days, 3 nights)",
+  "Châu Đốc – Hà Tiên – Cần Thơ, 4 ngày 3 đêm, 08–11/02/2027": "Châu Đốc – Hà Tiên – Cần Thơ, 4 days and 3 nights, 08–11/02/2027",
+  "Dinh Độc Lập, Bảo tàng Chứng tích Chiến tranh, Bảo tàng TP.HCM": "Independence Palace, War Remnants Museum and Ho Chi Minh City Museum",
+  "Địa đạo Củ Chi": "Củ Chi Tunnels",
+  "Đón tại sân bay Cam Ranh, nhận phòng, buffet Nha Trang Xưa": "Cam Ranh Airport pickup, hotel check-in and Nha Trang Xưa buffet",
+  "3 đảo VIP, tắm bùn Hòn Tằm": "VIP three-island tour and Hòn Tằm mud baths",
+  "Đồng Cừu, Vĩnh Hy, Hang Rái, Vườn Nho": "Sheep field, Vĩnh Hy, Hang Rái and vineyard",
+  "City tour Nha Trang, tiễn đoàn": "Nha Trang city tour and final transfer",
+  "Núi Sam, Trà Sư, Hà Tiên": "Sam Mountain, Trà Sư and Hà Tiên",
+  "Chùa Hang, Hòn Phụ Tử, Rạch Giá, Cần Thơ, du thuyền": "Hang Pagoda, Hòn Phụ Tử, Rạch Giá, Cần Thơ and a river cruise",
+  "Chợ nổi Cái Răng, Mỹ Khánh, về TP.HCM": "Cái Răng Floating Market, Mỹ Khánh and return to Ho Chi Minh City",
+  "Tour Nha Trang 5N4Đ": "Nha Trang tour (5 days, 4 nights)",
+  "Tour Củ Chi": "Củ Chi tour",
+  "Tour Hà Tiên – Cần Thơ 4N3Đ": "Hà Tiên – Cần Thơ tour (4 days, 3 nights)",
+  "Vé tham quan 24/01": "Admission tickets on 24 January",
+  "Ăn uống, đi lại, khách sạn 23–25/01": "Meals, transportation and hotel, 23–25 January",
+  "Chi phí khác": "Other costs",
+  "Âm lịch": "Lunar date",
+  "Nghỉ Tết, không có lịch trong ngày này.": "Tết holiday break. No activities scheduled.",
+  "Nghỉ ngơi ở TP.HCM, không có lịch trong ngày này.": "Free day in Ho Chi Minh City. No activities scheduled.",
+  "Chưa có lịch cho ngày này.": "No activities scheduled for this date.",
+  "Chưa ghi giờ": "Time unspecified",
+  "Lưu ý cho người lớn tuổi và trẻ nhỏ.": "Note for older adults and young children.",
+  "Ngày bắt đầu chuyến đi": "First day of the trip",
+  "Ngày kết thúc chuyến đi": "Last day of the trip",
+  "Hạng mục": "Item",
+  "Dự kiến": "Estimate",
+  "Chưa xác định": "To be confirmed",
+  "Tổng tạm tính": "Estimated total",
+  "Dậy sớm": "Early starts",
+  "Về muộn": "Late finishes",
+  "Di chuyển xa": "Long journeys",
+  "Thời gian nghỉ": "Rest breaks",
+  "Không có": "None",
+  "bắt đầu từ": "starts at",
+  "kết thúc lúc": "ends at",
+  "Ngày 24/01 nghỉ trưa tại khách sạn lúc 13:30. Chặng Nha Trang có các khoảng nghỉ và ngủ trưa theo từng ngày trong lịch chi tiết.": "The hotel rest break on 24 January is at 13:30. Check each day's Nha Trang itinerary for planned rest breaks and naps.",
+  "Cần xác nhận": "Items to confirm",
+  "Tour Châu Đốc – Hà Tiên – Cần Thơ chỉ khởi hành thứ Tư và thứ Bảy, còn ngày bắt đầu trong lịch là thứ Hai 08/02/2027.": "The Châu Đốc – Hà Tiên – Cần Thơ tour departs only on Wednesdays and Saturdays. The itinerary currently shows Monday, 8 February 2027.",
+  "Tour về đến TP.HCM khoảng 17:30 ngày 11/02. Ngày 12/02 để trống và ghi là nghỉ ở TP.HCM.": "The tour returns to Ho Chi Minh City at around 17:30 on 11 February. 12 February is a free day in the city.",
+  "Ngày 23/01 và 13/02 là ngày di chuyển bằng máy bay.": "23 January and 13 February are air travel days.",
+  "Tour Châu Đốc – Hà Tiên – Cần Thơ 4 ngày 3 đêm chỉ khởi hành thứ Tư và thứ Bảy, còn 08/02 là thứ Hai. Cần xác nhận lại ngày khởi hành với công ty du lịch.": "The four-day, three-night Châu Đốc – Hà Tiên – Cần Thơ tour departs only on Wednesdays and Saturdays. 8 February is a Monday. Confirm the departure date with the tour operator.",
+  "Hôm nay": "Today",
+  "Xem lịch hôm nay": "See today's itinerary",
+  "Bắt đầu": "Getting started",
+  "Chuyến đi bắt đầu từ": "The trip starts on",
+  "Mở mục Lịch trình để xem từng ngày.": "Open the Itinerary tab to see the daily plan.",
+  "Ngôn ngữ": "Language",
+  "22:00 (10pm) bắt đầu": "22:00 (10 pm) Trip begins",
+  "Ăn sáng, xe đưa đoàn đến Dinh Độc Lập": "Breakfast, then transfer to Independence Palace",
+  "Dinh Độc Lập (Hội trường Thống Nhất): phòng họp, hầm chỉ huy, xe tăng ở sân, nơi diễn ra sự kiện 30/4/1975": "Independence Palace (Reunification Hall): meeting rooms, command bunker and tanks in the courtyard, site of the events of 30 April 1975",
+  "Bảo tàng Chứng tích Chiến tranh (28 Võ Văn Tần): hiện vật và hình ảnh chiến tranh; có ảnh nặng, cân nhắc khi đi cùng bé": "War Remnants Museum (28 Võ Văn Tần Street): wartime artifacts and photographs. Some images are graphic, so consider whether to visit with the toddler",
+  "Ăn trưa gần khu trung tâm": "Lunch near the city center",
+  "Nghỉ trưa tại khách sạn (người lớn tuổi và bé)": "Afternoon rest at the hotel for the older adults and the toddler",
+  "Bảo tàng Thành phố Hồ Chí Minh (65 Lý Tự Trọng): nhà cũ Dinh Gia Long, hầm bí mật, hiện vật thời kháng chiến": "Ho Chi Minh City Museum (65 Lý Tự Trọng Street): the former Gia Long Palace, a secret bunker and wartime artifacts",
+  "Dạo quanh Nhà thờ Đức Bà, Bưu điện Thành phố, cà phê nghỉ chân": "Walk around Notre-Dame Cathedral and the Central Post Office, then take a coffee break",
+  "Ăn tối, về khách sạn nghỉ ngơi": "Dinner, then return to the hotel to rest",
+  "Xe đón khách tại khách sạn (khu vực Quận 1, 3, 4, Tân Bình)": "Hotel pickup in Districts 1, 3, 4 or Tân Bình",
+  "Tour Địa đạo Củ Chi trên Agoda, nhóm nhỏ, tối đa khoảng 8 tiếng gồm đưa đón. Giá ngày 30/11/2026, cần kiểm tra lại giá ngày 25/01/2027": "Small-group Củ Chi Tunnels tour on Agoda, up to about 8 hours including transfers. The price was checked on 30 November 2026. Confirm the price for 25 January 2027",
+  "Đến khu di tích Địa đạo Củ Chi, nghe HDV giới thiệu mạng lưới hầm ngầm của du kích trong chiến tranh": "Arrive at the Củ Chi Tunnels and hear the guide explain the wartime guerrilla tunnel network",
+  "Tham quan khu sinh hoạt, không gian họp, nhà bếp, kho tiếp tế dưới lòng đất": "Visit underground living quarters, meeting areas, kitchens and supply stores",
+  "Xem các loại bẫy, mìn tự chế và tìm hiểu chiến thuật du kích": "View historical wartime traps and mines and learn about guerrilla tactics",
+  "Chui thử vào đoạn hầm ngầm": "Try crawling through a section of the tunnels",
+  "Hầm hẹp, cân nhắc với hai cụ 70 tuổi và bé 2,5 tuổi; có thể chỉ đi bên ngoài": "The tunnel is narrow. The two 70-year-olds and the 2.5-year-old can stay outside if they prefer",
+  "Kết thúc tour, xe đưa đoàn về lại khách sạn ở TP.HCM": "The tour ends with a transfer back to the hotel in Ho Chi Minh City",
+  "Xe và HDV đón đoàn tại sân bay Cam Ranh, về thành phố Nha Trang": "Meet the driver and guide at Cam Ranh Airport and transfer to Nha Trang",
+  "Ăn trưa tại Nhà hàng Bờ Biển Vàng": "Lunch at Bờ Biển Vàng Restaurant",
+  "Nhận phòng khách sạn 4 sao sát biển, nghỉ ngơi": "Check in and rest at the four-star beachfront hotel",
+  "Tự do dạo công viên bờ biển Trần Phú, tắm biển": "Free time to walk through Trần Phú Beach Park or swim",
+  "Ăn tối buffet tại Nhà hàng Nha Trang Xưa": "Buffet dinner at Nha Trang Xưa Restaurant",
+  "Xe đưa về khách sạn, tự do dạo phố biển, chợ đêm hoặc cà phê ngắm biển": "Return to the hotel. Free time to explore the waterfront, visit the night market or have coffee by the sea",
+  "Ăn sáng buffet tại khách sạn": "Breakfast buffet at the hotel",
+  "Xe đưa ra Cảng Vĩnh Trường, lên cano cao tốc": "Transfer to Vĩnh Trường Port and board a speedboat",
+  "Bãi Tranh: tắm biển, thư giãn; trò chơi thể thao biển (tự túc)": "Bãi Tranh Beach: swimming, relaxation and optional water sports at your own expense",
+  "Ăn trưa hải sản tại nhà hàng nổi Làng Chài": "Seafood lunch at the floating Làng Chài restaurant",
+  "Đảo Hòn Tằm: tắm bùn khoáng nóng, hồ bơi vô cực": "Hòn Tằm Island: warm mineral mud baths and an infinity pool",
+  "Cano về đất liền, xe đưa về khách sạn": "Take a speedboat back to the mainland, then transfer to the hotel",
+  "Ăn tối tại Nhà hàng Làng Ngon": "Dinner at Làng Ngon Restaurant",
+  "Tự do dạo phố biển, chợ đêm": "Free time to explore the waterfront and night market",
+  "Ra cảng, cáp treo vượt biển (hoặc cano) sang đảo Hòn Tre – VinWonders": "Transfer to the port and take the cable car or a speedboat to VinWonders on Hòn Tre Island",
+  "Adventure Land: trò chơi cảm giác mạnh": "Adventure Land: thrill rides",
+  "King's Garden (vườn thú), World Garden, Sky Wheel": "King's Garden (zoo), World Garden and Sky Wheel",
+  "Ăn trưa buffet tại Nhà hàng Sea Coral": "Lunch buffet at Sea Coral Restaurant",
+  "Sea World: thủy cung, Water World, show Nàng tiên cá": "Sea World aquarium, Water World and the Mermaid Show",
+  "Vinpearl Harbour: tham quan, mua sắm": "Sightseeing and shopping at Vinpearl Harbour",
+  "Ăn tối tại nhà hàng bên đảo Vinpearl / Vinpearl Harbour": "Dinner at a restaurant on Vinpearl Island or at Vinpearl Harbour",
+  "Xem Nhạc Nước và Tata Show": "Watch the water fountain show and the Tata Show",
+  "Cáp treo về đất liền, xe đưa về khách sạn": "Take the cable car back to the mainland, then transfer to the hotel",
+  "Ăn sáng tại khách sạn": "Breakfast at the hotel",
+  "Xe và HDV đón đoàn khởi hành đi Ninh Thuận": "Meet the driver and guide and depart for Ninh Thuận",
+  "Đồng Cừu Suối Tiên: check-in cùng đàn cừu": "Suối Tiên Sheep Field: take photos with the flock",
+  "Đèo Bình Tiên – Vĩnh Hy: ngắm cung đường đèo ven biển": "Bình Tiên–Vĩnh Hy Pass: enjoy views along the coastal road",
+  "Ăn trưa hải sản tại Resort Vĩnh Hy, nghỉ ngơi": "Seafood lunch and a break at Vĩnh Hy Resort",
+  "Vườn Nho Thái An: hái nho, thưởng thức mật nho, rượu nho": "Thái An Vineyard: pick grapes and sample grape syrup and wine",
+  "Hang Rái (Vườn Quốc gia Núi Chúa): bãi san hô cổ, thác nước trên biển": "Hang Rái (Núi Chúa National Park): ancient coral reef and seaside waterfall",
+  "Xe đưa về khách sạn nghỉ ngơi": "Return to the hotel to rest",
+  "Ăn tối tại Nhà hàng Cơm Niêu Bờ Biển Vàng": "Dinner at Cơm Niêu Bờ Biển Vàng Restaurant",
+  "Tự do dạo phố biển, chợ đêm hoặc nghỉ ngơi": "Free time to explore the waterfront and night market or rest",
+  "Ăn sáng buffet, làm thủ tục trả phòng, gửi hành lý tại lễ tân": "Breakfast buffet, check out and leave luggage at reception",
+  "Xe và HDV đón đoàn, bắt đầu City Tour": "Meet the driver and guide to start the city tour",
+  "Tháp Bà Ponagar": "Po Nagar Cham Towers",
+  "Danh thắng Hòn Chồng, nghe nhạc dân tộc tại Hội quán Vịnh Nha Trang": "Visit Hòn Chồng and hear traditional music at the Nha Trang Bay clubhouse",
+  "Nhà thờ Đá (Nhà thờ Chánh Tòa Kito)": "Stone Cathedral (Christ the King Cathedral)",
+  "Chùa Long Sơn, tượng Kim Thân Phật Tổ": "Long Sơn Pagoda and its Buddha statue",
+  "Ăn trưa nem nướng Ninh Hòa tại Nhà hàng Đặng Văn Quyên": "Lunch at Đặng Văn Quyên Restaurant for Ninh Hòa grilled pork rolls",
+  "Ghé siêu thị đặc sản Khánh Hòa mua quà (yến sào, chả cá, hải sản khô)": "Shop for Khánh Hòa specialties such as bird's nest, fish cakes and dried seafood",
+  "Kết thúc tour, xe tiễn ra sân bay Cam Ranh / bến xe / điểm hẹn": "The tour ends with a drop-off at Cam Ranh Airport, the bus station or an agreed location",
+  "Xe đón khách tại điểm hẹn, đi Đồng Tháp": "Pickup at the meeting point and transfer to Đồng Tháp",
+  "Ăn sáng tại Vạn Thịnh Restop (Bình Chánh)": "Breakfast at Vạn Thịnh Restop in Bình Chánh",
+  "KDL Gáo Giồng: tắc ráng giữa sen súng, rừng tràm": "Gáo Giồng Ecotourism Area: a motorboat ride through lotus and water lily ponds and a melaleuca forest",
+  "Ăn trưa đặc sản địa phương": "Lunch featuring local specialties",
+  "Khởi hành đi Châu Đốc": "Depart for Châu Đốc",
+  "Nhận phòng khách sạn Châu Đốc": "Check in at the hotel in Châu Đốc",
+  "Ăn tối nhà hàng": "Dinner at a restaurant",
+  "Tự do khám phá Châu Đốc": "Free time to explore Châu Đốc",
+  "Miếu Bà Chúa Xứ, lăng Thoại Ngọc Hầu, chùa Tây An": "Bà Chúa Xứ Temple, Thoại Ngọc Hầu Tomb and Tây An Pagoda",
+  "Kênh Vĩnh Tế, dãy Thất Sơn, chùa Khmer, Nhà Bàng": "Vĩnh Tế Canal, the Seven Mountains, Khmer pagodas and Nhà Bàng",
+  "Rừng tràm Trà Sư: tắc ráng, đò chèo": "Trà Sư Melaleuca Forest: motorboat and rowboat rides",
+  "Ăn trưa tại nhà hàng": "Lunch at a restaurant",
+  "Đi Hà Tiên: chùa Phù Dung, lăng Mạc Cửu": "Travel to Hà Tiên and visit Phù Dung Pagoda and Mạc Cửu Tomb",
+  "Cung đường biển Hà Tiên": "Scenic coastal road in Hà Tiên",
+  "Nhận phòng khách sạn Hà Tiên": "Check in at the hotel in Hà Tiên",
+  "Ăn tối tại nhà hàng": "Dinner at the restaurant",
+  "Tự do dạo phố đêm Hà Tiên": "Free time to walk around Hà Tiên at night",
+  "Ăn sáng tại khách sạn, trả phòng": "Breakfast at the hotel, then check out",
+  "Chùa Hang (chùa Hải Sơn), khoảng 45 phút": "Hang Pagoda (Hải Sơn Pagoda), about 45 minutes",
+  "Hòn Phụ Tử": "Hòn Phụ Tử rock formation",
+  "Về Rạch Giá": "Travel to Rạch Giá",
+  "Ăn trưa tại Rạch Giá": "Lunch in Rạch Giá",
+  "Đi Cần Thơ, nhận phòng khách sạn": "Travel to Cần Thơ and check in at the hotel",
+  "Ăn tối trên du thuyền 5 sao sông Cần Thơ, nghe đờn ca tài tử": "Dinner on a five-star Cần Thơ River cruise with live traditional southern Vietnamese music",
+  "Trả phòng, ăn buffet sáng tại khách sạn": "Check out and have breakfast at the hotel buffet",
+  "Thuyền trên sông Cần Thơ: cảng cá, chợ Cần Thơ, cầu Quang Trung": "Boat ride on the Cần Thơ River past the fishing port, Cần Thơ Market and Quang Trung Bridge",
+  "Chợ nổi Cái Răng, làng nghề hủ tiếu": "Cái Răng Floating Market and a traditional rice-noodle village",
+  "Làng du lịch Mỹ Khánh": "Mỹ Khánh Tourism Village",
+  "Thiền viện Trúc Lâm Phương Nam": "Trúc Lâm Phương Nam Zen Monastery",
+  "Ăn trưa tại KDL Mỹ Khánh": "Lunch at the Mỹ Khánh tourism area",
+  "Căn nhà màu tím": "Visit the Purple House",
+  "Về TP.HCM, khoảng 17:30": "Return to Ho Chi Minh City at around 17:30",
+  "Khởi hành từ HCM": "Depart from Ho Chi Minh City",
+  "TP.HCM → Khánh Hòa": "Ho Chi Minh City → Khánh Hòa",
+  "Phương án nhẹ hơn": "Gentler option",
+  "Từ 18:00": "From 18:00",
+  "Ước 45–60 phút từ sân bay đến trung tâm. Hỏi xe có ghế trẻ em.": "Allow an estimated 45–60 minutes from the airport to central Nha Trang. Ask whether the car has a child seat.",
+  "Nhận phòng theo giờ khách sạn, nghỉ ngơi và cho bé ngủ bù sau chặng di chuyển.": "Check in at the hotel's scheduled time and let the toddler catch up on sleep after traveling.",
+  "Khung giờ gợi ý. Nếu đến sớm, có thể gửi hành lý.": "Suggested times. If you arrive early, you can ask the hotel to store your luggage.",
+  "Ăn tối gần khách sạn hoặc khu Trần Phú. Có thể chọn bún cá, cơm hoặc hải sản.": "Have dinner near the hotel or Trần Phú Street. Options include fish noodle soup, rice dishes and seafood.",
+  "Chọn quán có ghế tựa và món nóng, dễ ăn cho bé.": "Choose a restaurant with supportive seating and warm, easy-to-eat dishes for the toddler.",
+  "Dạo công viên bờ biển Trần Phú, Quảng trường 2/4 và Tháp Trầm Hương.": "Walk along Trần Phú Seafront Park, then visit 2 April Square and Trầm Hương Tower.",
+  "Đi đoạn ngắn, nghỉ ghế dọc đường. Trời mưa thì ăn tối gần nơi lưu trú.": "Keep the walk short and take breaks on the benches. If it rains, dine near your accommodation.",
+  "VinWonders Nha Trang": "VinWonders Nha Trang",
+  "Ăn sáng, đi xe đến ga cáp treo Vinpearl, qua Hòn Tre vào VinWonders.": "Have breakfast, take a car to the Vinpearl cable-car station and cross to Hòn Tre for VinWonders.",
+  "Vé tiêu chuẩn gồm cáp treo hai chiều. Bé 85 cm miễn phí nếu dưới 100 cm tại cổng. Hai khách 70 tuổi mang giấy tờ để mua vé cao tuổi.": "Standard admission includes a round-trip cable car ride. The 85 cm toddler is admitted free if measured under 100 cm at the gate. The two 70-year-olds should bring ID for senior tickets.",
+  "Tham quan King’s Garden, chọn vài điểm xem thú và chụp ảnh gia đình.": "Visit King's Garden and pick a few animal exhibits and family photo spots.",
+  "Đi từng đoạn và nghỉ khi cần. Có thể dùng xe đẩy gọn.": "Walk in short stretches and rest as needed. A compact stroller can help.",
+  "Tham quan thủy cung Sea World, xem Nàng Tiên Cá lúc 11:00 nếu suất diễn phù hợp.": "Visit the Sea World aquarium and watch the Mermaid Show at 11:00 if the performance timing works.",
+  "Kiểm tra bảng giờ tại cổng. Nếu lỡ suất, vẫn tham quan thủy cung.": "Check the schedule at the entrance. If you miss the show, you can still visit the aquarium.",
+  "Ăn trưa và dành thời gian cho bé ngủ, hai bác nghỉ ở khu có chỗ ngồi.": "Have lunch and set aside time for the toddler to nap and the older adults to sit and rest.",
+  "Vé tiêu chuẩn không bao gồm bữa ăn.": "Standard admission excludes meals.",
+  "Dạo World Garden hoặc chọn khu gia đình tùy sức. Có thể xem show chim lúc 15:30.": "Walk through World Garden or choose a family area. The bird show at 15:30 is optional.",
+  "Theo bảng giới hạn chiều cao từng trò. Cho bé tham gia các điểm tham quan nhẹ.": "Check the height restriction for each ride. Choose quieter, gentler attractions for the toddler.",
+  "Ăn tối sớm, xem nhạc nước 18:30 nếu gia đình còn sức.": "Have an early dinner and catch the 18:30 fountain show if the family is up for it.",
+  "Có thể về đất liền sau nhạc nước nếu bé buồn ngủ.": "Return to the mainland after the fountain show if the toddler is sleepy.",
+  "Tata Show, sau đó đi cáp treo về đất liền.": "Watch the Tata Show and then take the cable car back to the mainland.",
+  "Tùy chọn vì có âm thanh lớn. Xác nhận lịch show và giờ cáp treo chuyến cuối.": "Optional due to loud sound. Confirm the show schedule and the final cable car departure.",
+  "Thác Yang Bay": "Yang Bay Waterfall",
+  "Đảo Khỉ và Rối Mơ": "Monkey Island and Life Puppets",
+  "Cả nhà đi xe đến cảng thủy nội địa Vĩnh Trường, chuyển tàu nhỏ để lên Emperor Cruises.": "Take a car to Vĩnh Trường Inland Waterway Port and transfer to Emperor Cruises by shuttle boat.",
+  "Xác nhận giờ đón, cách hỗ trợ hai bác khi sang tàu, áo phao cho bé và giá cho bé.": "Confirm pickup time, boarding assistance for the two older adults, a life jacket for the toddler and the child's fare.",
+  "Du thuyền đi qua vịnh, ngắm cảnh và hoàng hôn nếu trời quang.": "Cruise around the bay and enjoy the scenery and sunset if skies are clear.",
+  "Bé ở cạnh người lớn. Có thể ngồi trong khoang nếu trời gió.": "Keep the toddler close to an adult. Sit inside the cabin if it is windy.",
+  "Ăn tối, nghe nhạc và ngắm Nha Trang lên đèn. Sau 20:00 về cảng và lên xe.": "Have dinner, listen to music and watch Nha Trang light up. Return to the port and take the transfer after 20:00.",
+  "Hỏi trước về món ăn cho bé. Nếu tàu hủy, chuyển sang ăn tối nhà hàng ven biển.": "Ask about the toddler's meal in advance. If the cruise is canceled, dine at a beachfront restaurant.",
+  "Tháp Bà Pô Nagar. Tham quan khu tháp Chăm vào buổi sáng.": "Visit the Po Nagar Cham Towers in the morning.",
+  "Có bậc thang. Người cần nghỉ có thể chờ ở phần sân tiếp cận được.": "There are steps. Anyone who needs a break can wait in the accessible courtyard.",
+  "Hòn Chồng. Ngắm bờ biển và chụp ảnh từ lối tham quan.": "Visit Hòn Chồng to see the coastline and take photos from the visitor path.",
+  "Bé và hai bác ưu tiên lối bằng, tránh leo đá.": "The toddler and older adults should use level paths and avoid climbing on the rocks.",
+  "Chợ Đầm. Xem đặc sản hoặc mua quà, ưu tiên đi một tầng.": "Visit Đầm Market for local specialties or gifts. Consider browsing just one floor.",
+  "Xác nhận giờ trả phòng theo đặt phòng riêng.": "Confirm checkout time with the accommodation you booked separately.",
+  "Bảo tàng Hải dương học, số 1 Cầu Đá. Xem khu bể cá và mẫu vật tiêu biểu.": "Visit the Museum of Oceanography at 1 Cầu Đá and see the aquariums and selected specimens.",
+  "Giờ công bố 06:00–18:00 hằng ngày. Vé người lớn 40.000 đ, trẻ dưới 6 tuổi miễn phí.": "Published opening hours are 06:00–18:00 daily. Adult admission is VND 40,000 and children under six enter free.",
+  "Nếu còn sức, chọn Chùa Long Sơn (tham quan sân dưới) hoặc Nhà thờ Chánh tòa (xem bên ngoài nếu có lễ).": "If the family is up for it, choose Long Sơn Pagoda's lower courtyard or see the Cathedral from outside if a service is underway.",
+  "Hoạt động tại Nha Trang (26/01–01/02)": "Nha Trang activities (26 Jan–1 Feb)",
+  "Khách sạn Nha Trang (đặt riêng)": "Nha Trang accommodation (booked separately)",
+  "Xem bảng nguồn": "View source spreadsheet",
+  "Hỏi hãng về suất ăn riêng cho bé nếu cần.": "Ask the operator about a separate meal for the toddler if needed.",
+  "VinWonders – vé 2 khách 50 tuổi": "VinWonders — two standard adult tickets",
+  "VinWonders – vé 2 khách 70 tuổi": "VinWonders — two senior tickets",
+  "Yang Bay – gói có xe và ăn trưa": "Yang Bay — pickup and lunch included",
+  "Đảo Khỉ – Suối Hoa Lan ghép": "Monkey Island and Orchid Stream group tour",
+  "Rối Mơ – ghế Zodiac, 2 khách 50 tuổi": "Life Puppets — two standard Zodiac tickets",
+  "Rối Mơ – ghế Zodiac, 2 khách 70 tuổi": "Life Puppets — two senior Zodiac tickets",
+  "Emperor hoàng hôn và ăn tối": "Emperor dinner and sunset cruise",
+  "Bảo tàng Hải dương học": "Museum of Oceanography",
+  "Tháp Bà Pô Nagar và Hòn Chồng": "Po Nagar Cham Towers and Hòn Chồng",
+  "Vé/phí riêng của bé cần xác nhận": "Toddler's other tickets and charges awaiting confirmation",
+  "Ăn uống ngoài tour, xe và chi phí khác": "Meals outside tours, transport and other expenses",
+  "Cả chuyến": "Entire leg",
+  "Chi phí chi tiết Nha Trang": "Nha Trang cost breakdown",
+  "Xem bảng chi phí trên Google Sheets": "View the cost spreadsheet",
+  "Số lượng": "Quantity",
+  "Đơn giá": "Unit price",
+  "Thành tiền": "Amount",
+  "Bay từ TP.HCM (sân bay Tân Sơn Nhất) đến sân bay Cam Ranh.": "Fly from Ho Chi Minh City (Tân Sơn Nhất Airport) to Cam Ranh Airport.",
+  "Giờ cất cánh và hạ cánh theo vé máy bay.": "Check your flight ticket for departure and arrival times.",
+  "Đi xe 7 chỗ từ sân bay Cam Ranh về nơi lưu trú tại Nha Trang. Ăn trưa nhẹ nếu phù hợp với giờ đến.": "Take a seven-seat car from Cam Ranh Airport to your accommodation in Nha Trang. Have a light lunch if the arrival time allows.",
+  "Nếu tàu khởi hành sớm, rút ngắn hoặc bỏ qua phiên chợ.": "Shorten or skip the market visit if the train leaves early.",
+  "Ăn trưa và nghỉ. Sắp xếp trả phòng, gửi hoặc lấy hành lý theo giờ tàu.": "Have lunch and rest. Plan checkout and luggage storage or pickup around your train time.",
+  "Chỉ ghé nếu còn đủ thời gian lấy hành lý và ra ga Nha Trang.": "Visit only if there is enough time to pick up your luggage and reach Nha Trang Station.",
+  "Ra ga Nha Trang và đi tàu hỏa đến Đà Nẵng.": "Go to Nha Trang Station and take the train to Đà Nẵng.",
+  "Giờ tàu khởi hành và đến ga Đà Nẵng theo vé. Nếu tàu chạy sớm, rút bớt các điểm tham quan để kịp ra ga.": "Check your ticket for the train’s departure and arrival times. If it departs early, shorten the sightseeing plan to allow time to reach the station.",
+  "Bay đến Cam Ranh, về Nha Trang nghỉ": "Fly to Cam Ranh and rest in Nha Trang",
+  "Tham quan Nha Trang, đi tàu đến Đà Nẵng": "Sightseeing in Nha Trang and train to Đà Nẵng",
+  "Vé máy bay TP.HCM → Cam Ranh": "Flight tickets from Ho Chi Minh City to Cam Ranh",
+  "TP.HCM → Cam Ranh": "Ho Chi Minh City → Cam Ranh",
+  "Theo giờ bay": "As shown on the flight ticket",
+  "Cam Ranh → Nha Trang": "Cam Ranh → Nha Trang",
+  "Sau khi hạ cánh": "After landing",
+  "Nha Trang → Đà Nẵng": "Nha Trang → Đà Nẵng",
+  "Theo giờ tàu": "As shown on the train ticket",
+  "Vé tàu Nha Trang → Đà Nẵng": "Train tickets from Nha Trang to Đà Nẵng",
+  "Thông tin lưu trú": "Accommodation",
+  "2 căn One-Bedroom Ocean View With Balcony": "2 One-Bedroom Ocean View With Balcony apartments",
+  "Mỗi căn 64 m², có một giường King, ban công nhìn biển, phòng khách, bếp riêng và phòng tắm riêng. Bạn đang chọn hai căn cùng hạng, mỗi căn một giường lớn.": "Each 64 m² apartment has one king bed, a sea-view balcony, a separate living area, kitchen and private bathroom. Both selected apartments have a king bed.",
+  "Nhận phòng từ 15:00 ngày 26/01, trả phòng trước 12:00 ngày 01/02. Hỏi khách sạn về hai căn gần nhau và đặt nôi miễn phí cho bé theo yêu cầu trong báo giá.": "Check in from 15:00 on 26 January and check out before 12:00 on 1 February. Ask for nearby apartments and request the free cot shown in the quote.",
+  "Báo giá 5 đêm trong ảnh": "5-night quote in the screenshot",
+  "56.586.600 ₫ cho hai căn, gồm thuế và phí. Gói đang chọn ghi bữa sáng 280.000 ₫ là tùy chọn và hủy miễn phí trước 26/01/2027.": "VND 56,586,600 for two apartments including taxes and fees. The selected rate shows optional breakfast at VND 280,000 and free cancellation before 26 January 2027.",
+  "Ước tính tiền phòng 6 đêm": "Estimated accommodation for 6 nights",
+  "Lịch 26/01–01/02 có 6 đêm. Ước tính lấy giá 5 đêm chia 5 rồi nhân 6. Cần kiểm tra giá 6 đêm và điều kiện hủy khi đặt.": "The 26 January–1 February itinerary spans 6 nights. The estimate prorates the 5-night quote to 6 nights. Check the actual 6-night rate and cancellation terms when booking.",
+  "Hạng phòng chính thức": "Official room details",
+  "Xem trên Booking.com": "View on Booking.com",
+  "Khoảng cách từ Citadines Bayfront": "Distances from Citadines Bayfront",
+  "Quãng đường một chiều để dự trù. Các số theo khu trung tâm được làm tròn. Với điểm trên đảo, khoảng cách tính đến ga cáp treo hoặc bến tàu trên đất liền.": "Approximate one-way distances for planning. Figures referenced from central Nha Trang are rounded. For island visits, distances are to the mainland cable-car station or pier.",
+  "Điểm đến": "Destination",
+  "Quãng đường": "Distance",
+  "Chỉ đường": "Directions",
+  "Nguồn khoảng cách": "Distance references",
+  "Khách sạn và ga": "Hotel and railway station",
+  "Vị trí quanh khách sạn": "Nearby landmarks",
+  "Ga cáp treo": "Cable-car station",
+  "Bến đi đảo": "Island piers",
+  "Khu du lịch Yang Bay": "Yang Bay Tourist Park",
+  "Hoạt động tại Nha Trang trước tiền phòng": "Nha Trang activities before accommodation",
+  "Nha Trang gồm tiền phòng 6 đêm ước tính": "Nha Trang including estimated six-night accommodation",
+  "Citadines Bayfront · 2 căn, 6 đêm ước tính": "Citadines Bayfront · 2 apartments, 6 nights estimated",
+  "Bãi biển Trần Phú": "Trần Phú Beach",
+  "≈ 0,05 km": "≈ 0.05 km",
+  "Quảng trường 2/4 và Tháp Trầm Hương": "2 April Square and Trầm Hương Tower",
+  "≈ 0,3–0,7 km": "≈ 0.3–0.7 km",
+  "Sân bay Cam Ranh": "Cam Ranh Airport",
+  "≈ 34,5 km": "≈ 34.5 km",
+  "Ga cáp treo Vinpearl • VinWonders / Harbour": "Vinpearl Cable Car • VinWonders / Harbour",
+  "≈ 4–5 km": "≈ 4–5 km",
+  "≈ 40–45 km": "≈ 40–45 km",
+  "Bến Long Phú • Đảo Khỉ và Suối Hoa Lan": "Long Phú Pier • Monkey Island and Orchid Stream",
+  "≈ 18 km": "≈ 18 km",
+  "Nhà hát Đó • Rối Mơ": "Đó Theatre • Life Puppets",
+  "≈ 8–10 km": "≈ 8–10 km",
+  "≈ 5–6 km": "≈ 5–6 km",
+  "Tháp Bà Pô Nagar": "Po Nagar Cham Towers",
+  "≈ 5 km": "≈ 5 km",
+  "Hòn Chồng": "Hòn Chồng",
+  "Chợ Đầm": "Đầm Market",
+  "≈ 2,6 km": "≈ 2.6 km",
+  "≈ 6 km": "≈ 6 km",
+  "Chùa Long Sơn": "Long Sơn Pagoda",
+  "≈ 3,1 km": "≈ 3.1 km",
+  "Nhà thờ Đá": "Nha Trang Cathedral",
+  "≈ 2,1 km": "≈ 2.1 km",
+  "Ga Nha Trang • tàu đi Đà Nẵng": "Nha Trang Station • train to Đà Nẵng",
+  "≈ 1,5–2 km": "≈ 1.5–2 km",
+  "Bến Long Phú": "Long Phú Pier",
+  "Nhà hát Đó": "Đó Theatre",
+  "Nhận phòng tại Citadines Bayfront từ 15:00, nghỉ ngơi và cho bé ngủ bù sau chặng di chuyển.": "Check in at Citadines Bayfront from 15:00, rest and let the toddler catch up on sleep.",
+  "Citadines Bayfront trả phòng trước 12:00. Hỏi khách sạn về gửi hành lý nếu đi tham quan trước khi ra ga.": "Check out of Citadines Bayfront before 12:00. Ask about storing luggage if you plan to sightsee before heading to the station.",
+  "Đi I-Resort tắm khoáng nóng và thư giãn.": "Visit I-Resort for a relaxing mineral-spring soak.",
+  "Chọn vé suối khoáng. Giá công bố 200.000 ₫/người lớn. Hỏi I-Resort về giá và khu vực phù hợp cho bé.": "Choose mineral-spring admission. The published adult price is VND 200,000. Ask I-Resort about the toddler’s fare and suitable areas.",
+  "Ăn trưa gần Citadines Bayfront.": "Have lunch near Citadines Bayfront.",
+  "Về căn hộ nghỉ cả buổi chiều để bé ngủ trưa và người lớn nghỉ ngơi.": "Spend the afternoon back at the apartment so the toddler can nap and the adults can rest.",
+  "Ăn tối gần khách sạn.": "Have dinner near the hotel.",
+  "Ghé Làng nghề Trường Sơn, số 8 Trường Sơn. Xem nghệ nhân đan lát, làm tranh cát hoặc nặn tò he nếu có trong ngày.": "Visit Trường Sơn Craft Village at 8 Trường Sơn. Watch weaving, sand art or traditional figurine making if available that day.",
+  "Dành khoảng 60–90 phút. Hỏi trước lịch hoạt động và vé cho bé.": "Allow about 60–90 minutes. Ask ahead about demonstrations and the toddler’s ticket.",
+  "Ăn trưa rồi về căn hộ nghỉ và cho bé ngủ trưa.": "Have lunch, then return to the apartment for a rest and the toddler’s nap.",
+  "Ăn tối tại Nha Trang Xưa, số 30 Thái Thông. Nếu đến sớm, có thể đi dạo trong khuôn viên.": "Have dinner at Nha Trang Xưa at 30 Thái Thông. If you arrive early, take a short walk around the grounds.",
+  "Hỏi giá bữa tối và đặt bàn cho 4 người lớn, 1 bé.": "Ask about dinner prices and reserve a table for four adults and one toddler.",
+  "Tùy chọn xem show ngoài trời Ánh Sáng Huyền Thoại nếu cả nhà còn sức.": "Optional: watch the outdoor Legend of Lights show if the family still has the energy.",
+  "Giờ tham khảo theo công bố. Xác nhận suất 29/01 và hỏi nơi tổ chức về quy định cho bé 2,5 tuổi trước khi mua vé.": "Published time for reference. Confirm the 29 January performance and the policy for a 2.5-year-old before buying tickets.",
+  "Tắm khoáng I-Resort và nghỉ": "I-Resort mineral springs and rest",
+  "Làng nghề Trường Sơn và ăn tối ở Nha Trang Xưa": "Trường Sơn Craft Village and dinner at Nha Trang Xưa",
+  "I-Resort • tắm khoáng nóng": "I-Resort • mineral springs",
+  "Làng nghề Trường Sơn": "Trường Sơn Craft Village",
+  "Nha Trang Xưa • ăn tối và show tùy chọn": "Nha Trang Xưa • dinner and optional show",
+  "Vé tắm khoáng I-Resort · người lớn": "I-Resort mineral-spring admission · adults",
+  "Làng nghề Trường Sơn · vé người lớn tạm tính mức cao": "Trường Sơn Craft Village · upper adult ticket estimate",
+  "Ăn tối ở Nha Trang Xưa": "Dinner at Nha Trang Xưa",
+  "Show Ánh Sáng Huyền Thoại (tùy chọn)": "Legend of Lights show (optional)",
+  "Giá ngày 28–29/01 tính vé tắm khoáng và vé làng nghề cho 4 người lớn. Tour 30/01 tạm tính theo giá ghép đoàn công bố, đã gồm xe đón trả, cano, vé tham quan và bữa trưa. Chưa tính phụ thu cao điểm, bữa tối 29/01, show tùy chọn và các khoản chờ giá. Tiền phòng 6 đêm là ước tính.": "The 28–29 January budget includes mineral springs and craft village tickets for four adults. The 30 January estimate uses the published group tour price, including transfers, speedboat, admission and lunch. Peak-period surcharges, 29 January dinner, the optional show and pending costs are excluded. Six nights of accommodation are estimated.",
+  "Tour 4 đảo · New Life Travel": "Four-island tour · New Life Travel",
+  "Tour 4 đảo New Life Travel": "New Life Travel four-island tour",
+  "Tour 4 đảo New Life Travel · ghép đoàn, người lớn": "New Life Travel four-island group tour · adults",
+  "Tour 4 đảo New Life Travel · bé dưới 1 m": "New Life Travel four-island tour · child under 1 m",
+  "Ăn sáng thong thả và nghỉ tại Citadines Bayfront.": "Have a leisurely breakfast and rest at Citadines Bayfront.",
+  "Ăn trưa gần khách sạn, rồi về cho bé ngủ trưa trước chuyến du thuyền.": "Have lunch near the hotel, then return for the toddler’s nap before the cruise.",
+  "Nghỉ ở Citadines và đi du thuyền Emperor": "Rest at Citadines and take the Emperor cruise",
+  "Cảng du lịch Vĩnh Trường • du thuyền Emperor": "Vĩnh Trường Tourist Port • Emperor cruise"
+};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const vnd=n=>n.toLocaleString("vi-VN")+" ₫";
-let cur=0;
+const languageKey="family-trip-2027-language";
+let language="vi";
+let cur=null;
+try{
+  if(localStorage.getItem(languageKey)==="en")language="en";
+}catch{
+  // The switch still works if browser storage is unavailable.
+}
+const tr=text=>language==="en"&&Object.hasOwn(EN,text)?EN[text]:text;
+const vnd=n=>n.toLocaleString(language==="en"?"en-US":"vi-VN")+" ₫";
+const staticLabels=[...document.querySelectorAll("[data-translate]")].map(el=>[el,el.textContent]);
+const englishMonths=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const languageButtons=[...document.querySelectorAll("#language button")];
+
+function applyLanguage(){
+  document.documentElement.lang=language;
+  $("nav").setAttribute("aria-label",tr("Mục chính"));
+  $("#language").setAttribute("aria-label",tr("Ngôn ngữ"));
+  staticLabels.forEach(([el,original])=>{el.textContent=tr(original)});
+  languageButtons.forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===language));
+  build();
+}
 
 function kind(t){
   const s=t.toLowerCase();
@@ -275,66 +876,104 @@ function clean(t,time){
 }
 function regionOf(d){const s=[];d.rows.forEach(r=>{const p=r[0];if(p&&!s.includes(p))s.push(p)});return s}
 function hasData(d){return d.rows.length>0}
+function clockBounds(time){
+  const match=time?.match(/^(?:Từ )?(\d{1,2}:\d{2})(?:[–-](\d{1,2}:\d{2}))?$/);
+  return match?match.slice(1).filter(Boolean).map(t=>t.padStart(5,"0")):[];
+}
 
 function renderDay(i){
   cur=i;const d=DAYS[i];
   document.querySelectorAll("#dayGrid button").forEach((b,k)=>b.classList.toggle("on",k===i));
   $("#prev").disabled=i===0;$("#next").disabled=i===DAYS.length-1;
   const reg=regionOf(d);
-  let h=`<div class="dayhead"><h2>${d.w}, ${d.d}</h2><div class="chips"><span class="chip">Âm lịch ${d.l}</span>${reg.length?`<span class="chip">${esc(reg.join(" → "))}</span>`:""}</div></div>`;
-  if(d.tag==="plane")h=h.replace("</div></div>",'<span class="chip">Di chuyển bằng máy bay</span></div></div>');
-  if(d.tag==="tet")h=h.replace("</div></div>",'<span class="chip">Nghỉ Tết</span></div></div>');
-  if(d.tag==="hcm")h=h.replace("</div></div>",'<span class="chip">Nghỉ ở TP.HCM</span></div></div>');
-  if(d.mt)h+=`<div class="alert">${esc(d.mt)}</div>`;
-  if(!hasData(d))h+=`<div class="empty">${d.tag==="tet"?"Nghỉ Tết, không có lịch trong ngày này.":d.tag==="hcm"?"Nghỉ ngơi ở TP.HCM, không có lịch trong ngày này.":"Chưa có lịch cho ngày này."}</div>`;
+  let h=`<div class="dayhead"><h2>${tr(d.w)}, ${d.d}</h2><div class="chips"><span class="chip">${tr("Âm lịch")} ${d.l}</span>${reg.length?`<span class="chip">${esc(reg.map(tr).join(" → "))}</span>`:""}</div></div>`;
+  if(d.tag==="plane")h=h.replace("</div></div>",`<span class="chip">${tr("Di chuyển bằng máy bay")}</span></div></div>`);
+  if(d.tag==="tet")h=h.replace("</div></div>",`<span class="chip">${tr("Nghỉ Tết")}</span></div></div>`);
+  if(d.tag==="hcm")h=h.replace("</div></div>",`<span class="chip">${tr("Nghỉ ở TP.HCM")}</span></div></div>`);
+  if(d.tourUrl)h+=`<p><a href="${esc(d.tourUrl)}">${esc(tr(SUM[d.d]))}</a></p>`;
+  if(d.mt)h+=`<div class="alert">${esc(tr(d.mt))}</div>`;
+  if(!hasData(d))h+=`<div class="empty">${tr(d.tag==="tet"?"Nghỉ Tết, không có lịch trong ngày này.":d.tag==="hcm"?"Nghỉ ngơi ở TP.HCM, không có lịch trong ngày này.":"Chưa có lịch cho ngày này.")}</div>`;
   else{
     h+=`<div style="margin-top:10px">`;
     d.rows.forEach(r=>{
       const [place,time,text,note]=r;const [ic,cls]=kind(clean(text,time));
       const elder=/\bbé\b|hai cụ|người lớn tuổi/i.test(text+" "+note);
       h+=`<div class="act ${cls}"><div class="ico" aria-hidden="true">${ic}</div>
-      <div class="time ${time?"":"none"}">${time?esc(time):"Chưa ghi giờ"}</div>
-      <div class="body">${esc(clean(text,time))}${place?`<span class="place">${esc(place)}</span>`:""}
-      ${note?`<div class="alert">${esc(note)}</div>`:""}${(!note&&elder)?`<div class="alert">Lưu ý cho người lớn tuổi và trẻ nhỏ.</div>`:""}</div></div>`});
+      <div class="time ${time?"":"none"}">${time?esc(tr(time)):tr("Chưa ghi giờ")}</div>
+      <div class="body">${esc(language==="en"?tr(text):clean(text,time))}${place?`<span class="place">${esc(tr(place))}</span>`:""}
+      ${note?`<div class="alert">${esc(tr(note))}</div>`:""}${(!note&&elder)?`<div class="alert">${tr("Lưu ý cho người lớn tuổi và trẻ nhỏ.")}</div>`:""}</div></div>`});
     h+=`</div>`;
   }
   $("#dayView").innerHTML=h;
 }
+function renderNhaTrangCosts(){
+  const pending=`<span class="na">${tr("Chưa xác định")}</span>`;
+  const total=COST[0][1];
+  const subtotal=(label,value)=>`<tr class="tot"><td colspan="3">${tr(label)}</td><td class="r">${vnd(value)}</td></tr>`;
+  $("#nhaTrangCostTable").innerHTML=`<thead><tr>
+    <th scope="col">${tr("Hạng mục")}</th><th scope="col" class="r">${tr("Số lượng")}</th>
+    <th scope="col" class="r">${tr("Đơn giá")}</th><th scope="col" class="r">${tr("Thành tiền")}</th>
+    </tr></thead><tbody>`+NHA_TRANG_COST.map(([date,label,quantity,price])=>`<tr>
+    <td><small class="cost-date">${esc(tr(date))}</small>${esc(tr(label))}</td>
+    <td class="r">${quantity??"–"}</td><td class="r">${price===null?"–":vnd(price)}</td>
+    <td class="r">${price===null?pending:vnd(quantity*price)}</td></tr>`).join("")+
+    subtotal("Hoạt động tại Nha Trang trước tiền phòng",total)+
+    subtotal("Citadines Bayfront · 2 căn, 6 đêm ước tính",stayEstimate)+
+    subtotal("Nha Trang gồm tiền phòng 6 đêm ước tính",total+stayEstimate)+"</tbody>";
+}
+
+function renderStay(){
+  $("#stayQuote").textContent=vnd(STAY.quote);
+  $("#stayEstimate").textContent=vnd(stayEstimate);
+  const origin="Citadines Bayfront Nha Trang, 62 Trần Phú";
+  $("#stayRoutes").innerHTML=`<thead><tr><th scope="col">${tr("Điểm đến")}</th><th scope="col">${tr("Quãng đường")}</th><th scope="col"></th></tr></thead><tbody>`+
+    STAY_ROUTES.map(([date,name,distance,place,mode])=>{
+      const url="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+
+        "&destination="+encodeURIComponent(place)+"&travelmode="+mode;
+      return `<tr><td><small>${date}</small>${esc(tr(name))}</td><td class="distance">${esc(tr(distance))}</td><td><a href="${esc(url)}" aria-label="${esc(tr("Chỉ đường")+" · "+tr(name))}">${tr("Chỉ đường")}</a></td></tr>`;
+    }).join("")+"</tbody>";
+}
+
 function build(){
-  $("#dayGrid").innerHTML=DAYS.map((d,i)=>`<button class="${hasData(d)?"has":""}" data-i="${i}" aria-label="${d.w} ${d.d}">${d.d.slice(0,2)}<small>Th${+d.d.slice(3,5)}</small></button>`).join("");
+  $("#dayGrid").innerHTML=DAYS.map((d,i)=>`<button class="${hasData(d)?"has":""}" data-i="${i}" aria-label="${tr(d.w)} ${d.d}">${d.d.slice(0,2)}<small>${language==="en"?englishMonths[Number(d.d.slice(3,5))-1]:"Th"+Number(d.d.slice(3,5))}</small></button>`).join("");
   document.querySelectorAll("#dayGrid button").forEach(b=>b.onclick=()=>renderDay(+b.dataset.i));
   $("#prev").onclick=()=>renderDay(Math.max(0,cur-1));
   $("#next").onclick=()=>renderDay(Math.min(DAYS.length-1,cur+1));
-  $("#legs").innerHTML=LEGS.map(l=>`<a href="#" data-go="${l.from}"><b>${esc(l.n)}</b><span class="mute">${esc(l.t)}</span></a>`).join("");
+  $("#legs").innerHTML=LEGS.map(l=>`<a href="#" data-go="${l.from}"><b>${esc(tr(l.n))}</b><span class="mute">${esc(tr(l.t))}</span></a>`).join("");
   document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();show("lt");renderDay(+a.dataset.go)});
-  $("#byTour").innerHTML=GROUPS.map(g=>`<div class="grp">${esc(g.n)}<small>${esc(g.s)}</small></div>`+DAYS.slice(g.r[0],g.r[1]+1).map((d,k)=>{
+  $("#byTour").innerHTML=GROUPS.map(g=>`<div class="grp">${esc(tr(g.n))}<small>${esc(tr(g.s))}</small></div>`+DAYS.slice(g.r[0],g.r[1]+1).map((d,k)=>{
     const i=g.r[0]+k;const t=d.tag;
     const main=t==="plane"?"Di chuyển bằng máy bay":t==="tet"?"Nghỉ Tết":t==="hcm"?"Nghỉ ở TP.HCM":(SUM[d.d]||"");
     const sub=t==="plane"?(i===0?"Ngày bắt đầu chuyến đi":"Ngày kết thúc chuyến đi"):"";
-    return `<button class="drow ${t||""}" ${t?"":`data-day="${i}"`}><div><b>${d.d.slice(0,5)}</b><small>${d.w}</small></div><div><b>${esc(main)}</b>${sub?`<small>${sub}</small>`:""}${t==="plane"&&d.rows.length?`<small>${esc(d.rows[0][1]?d.rows[0][1]+" ":"")}${esc(d.rows[0][2])}</small>`:""}</div></button>`}).join("")).join("");
+    return `<button class="drow ${t||""}" ${t?"":`data-day="${i}"`}><div><b>${d.d.slice(0,5)}</b><small>${tr(d.w)}</small></div><div><b>${esc(tr(main))}</b>${sub?`<small>${esc(tr(sub))}</small>`:""}${t==="plane"&&d.rows.length?`<small>${esc(d.rows[0][1]?d.rows[0][1]+" ":"")}${esc(tr(d.rows[0][2]))}</small>`:""}</div></button>`}).join("")).join("");
   document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{show("lt");renderDay(+b.dataset.day)});
   // cost
   const known=COST.filter(c=>c[1]!==null).reduce((a,c)=>a+c[1],0);
-  $("#costTable").innerHTML=`<tr><th>Hạng mục</th><th class="r">Dự kiến</th></tr>`+COST.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${c[1]===null?'<span class="na">Chưa xác định</span>':vnd(c[1])}</td></tr>`).join("")+`<tr class="tot"><td>Tổng tạm tính</td><td class="r">${vnd(known)}</td></tr>`;
+  $("#costTable").innerHTML=`<tr><th>${tr("Hạng mục")}</th><th class="r">${tr("Dự kiến")}</th></tr>`+COST.map(c=>`<tr><td>${esc(tr(c[0]))}</td><td class="r">${c[1]===null?`<span class="na">${tr("Chưa xác định")}</span>`:vnd(c[1])}</td></tr>`).join("")+`<tr class="tot"><td>${tr("Tổng tạm tính")}</td><td class="r">${vnd(known)}</td></tr>`;
   $("#topTotal").textContent=vnd(known);
-  $("#costNote").textContent="Tổng lấy từ bảng chi phí gốc, chưa gồm các khoản chưa xác định. Giá tour Nha Trang tính cho 4 khách, tour Miền Tây tạm tính 5 khách; giá cho bé chưa xác nhận. Giá Củ Chi cần kiểm tra lại cho ngày đi.";
+  $("#costNote").textContent=tr("Giá ngày 28–29/01 tính vé tắm khoáng và vé làng nghề cho 4 người lớn. Tour 30/01 tạm tính theo giá ghép đoàn công bố, đã gồm xe đón trả, cano, vé tham quan và bữa trưa. Chưa tính phụ thu cao điểm, bữa tối 29/01, show tùy chọn và các khoản chờ giá. Tiền phòng 6 đêm là ước tính.");
+  renderNhaTrangCosts();
+  renderStay();
   // lưu ý: early days
   const early=[];
-  DAYS.forEach(d=>{const t=d.rows.map(r=>r[1]).find(x=>/^\d{1,2}:\d{2}$/.test(x));const first=d.rows.length&&/^\d{1,2}:\d{2}$/.test(d.rows[0][1])?d.rows[0][1]:null;
-    if(first&&first<"07:00")early.push(`${d.w} ${d.d}: bắt đầu từ ${first}`)});
-  const late=[];DAYS.forEach(d=>{const l=d.rows[d.rows.length-1];if(l&&l[1]>="19:00"&&/^\d{1,2}:\d{2}$/.test(l[1]))late.push(`${d.w} ${d.d}: kết thúc lúc ${l[1]}`)});
-  const far=DAYS.filter(d=>d.rows.some(r=>/cà mau|ninh thuận|đồng tháp|hà tiên/i.test(r[0]))).map(d=>`${d.w} ${d.d}`);
-  $("#early").innerHTML=`<h3>Dậy sớm</h3><ul>${early.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Không có</li>"}</ul>
-   <h3>Về muộn</h3><ul>${late.map(x=>`<li>${esc(x)}</li>`).join("")||"<li>Không có</li>"}</ul>
-   <h3>Di chuyển xa</h3><p class="mute" style="margin:0">${esc(far.join("; "))}</p>
-   <h3>Thời gian nghỉ</h3><p class="mute" style="margin:0">Ngày 24/01 có nghỉ trưa 13:30 tại khách sạn. Các ngày khác chưa có giờ nghỉ riêng, nên cân nhắc nghỉ nếu hai cụ hoặc bé mệt. Đây chỉ là đề xuất, không thuộc lịch chính thức.</p>`;
-  $("#mismatch").innerHTML=`<h2>Cần xác nhận</h2><ul><li>Tour Châu Đốc – Hà Tiên – Cần Thơ chỉ khởi hành thứ Tư và thứ Bảy, còn ngày bắt đầu trong lịch là thứ Hai 08/02/2027.</li><li>Tour về đến TP.HCM khoảng 17:30 ngày 11/02. Ngày 12/02 để trống và ghi là nghỉ ở TP.HCM.</li><li>Ngày 23/01 và 13/02 là ngày di chuyển bằng máy bay.</li></ul>`;
+  DAYS.forEach(d=>{const first=clockBounds(d.rows[0]?.[1])[0];
+    if(first&&first<"07:00")early.push(`${tr(d.w)} ${d.d}: ${tr("bắt đầu từ")} ${first}`)});
+  const late=[];DAYS.forEach(d=>{
+    const last=d.rows.map(r=>clockBounds(r[1]).at(-1)).filter(Boolean).at(-1);
+    if(last&&last>="19:00")late.push(`${tr(d.w)} ${d.d}: ${tr("kết thúc lúc")} ${last}`);
+  });
+  const far=DAYS.filter(d=>d.rows.some(r=>/cà mau|ninh thuận|đồng tháp|hà tiên|TP\.HCM → Cam Ranh|Nha Trang → Đà Nẵng/i.test(r[0]))).map(d=>`${tr(d.w)} ${d.d}`);
+  $("#early").innerHTML=`<h3>${tr("Dậy sớm")}</h3><ul>${early.map(x=>`<li>${esc(x)}</li>`).join("")||`<li>${tr("Không có")}</li>`}</ul>
+   <h3>${tr("Về muộn")}</h3><ul>${late.map(x=>`<li>${esc(x)}</li>`).join("")||`<li>${tr("Không có")}</li>`}</ul>
+   <h3>${tr("Di chuyển xa")}</h3><p class="mute" style="margin:0">${esc(far.join("; "))}</p>
+   <h3>${tr("Thời gian nghỉ")}</h3><p class="mute" style="margin:0">${tr("Ngày 24/01 nghỉ trưa tại khách sạn lúc 13:30. Chặng Nha Trang có các khoảng nghỉ và ngủ trưa theo từng ngày trong lịch chi tiết.")}</p>`;
+  $("#mismatch").innerHTML=`<h2>${tr("Cần xác nhận")}</h2><ul><li>${tr("Tour Châu Đốc – Hà Tiên – Cần Thơ chỉ khởi hành thứ Tư và thứ Bảy, còn ngày bắt đầu trong lịch là thứ Hai 08/02/2027.")}</li><li>${tr("Tour về đến TP.HCM khoảng 17:30 ngày 11/02. Ngày 12/02 để trống và ghi là nghỉ ở TP.HCM.")}</li><li>${tr("Ngày 23/01 và 13/02 là ngày di chuyển bằng máy bay.")}</li></ul>`;
   // today
   const t=new Date();const ds=String(t.getDate()).padStart(2,"0")+"/"+String(t.getMonth()+1).padStart(2,"0")+"/"+t.getFullYear();
   const ti=DAYS.findIndex(d=>d.d===ds);
-  $("#todayCard").innerHTML=ti>=0?`<h2>Hôm nay</h2><p>${DAYS[ti].w}, ${DAYS[ti].d}. <a href="#" id="goToday">Xem lịch hôm nay</a></p>`:`<h2>Bắt đầu</h2><p class="mute">Chuyến đi bắt đầu từ ${DAYS[0].d}. Mở mục Lịch trình để xem từng ngày.</p>`;
+  $("#todayCard").innerHTML=ti>=0?`<h2>${tr("Hôm nay")}</h2><p>${tr(DAYS[ti].w)}, ${DAYS[ti].d}. <a href="#" id="goToday">${tr("Xem lịch hôm nay")}</a></p>`:`<h2>${tr("Bắt đầu")}</h2><p class="mute">${tr("Chuyến đi bắt đầu từ")} ${DAYS[0].d}. ${tr("Mở mục Lịch trình để xem từng ngày.")}</p>`;
   const g=$("#goToday");if(g)g.onclick=e=>{e.preventDefault();show("lt");renderDay(ti)};
-  renderDay(ti>=0?ti:0);
+  renderDay(cur??(ti>=0?ti:0));
 }
 function show(id){
   document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));
@@ -342,7 +981,18 @@ function show(id){
   window.scrollTo(0,0);
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
-build();
+languageButtons.forEach(button=>button.addEventListener("click",()=>{
+  if(language===button.dataset.lang)return;
+  language=button.dataset.lang;
+  try{
+    localStorage.setItem(languageKey,language);
+  }catch{
+    // Keep the selection for the current page if storage is unavailable.
+  }
+  applyLanguage();
+}));
+applyLanguage();
+$("#language").hidden=false;
 </script>
 </body>
 </html>
