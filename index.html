@@ -14,10 +14,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid 
 .pic{position:relative;aspect-ratio:4/3;background:#f1f2f4;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic img:not([src]){display:none}.pic img[src]+.ph{display:none}.ph{font-size:12px;color:#888}
 figcaption{font-size:13.5px;font-weight:600;margin-top:5px}.tools{display:flex;gap:8px;align-items:center;font-size:12px}.tools button{font-size:12px;padding:1px 8px}
-@media(max-width:700px){main{margin:0;padding:20px}.grid{grid-template-columns:1fr 1fr}.x{opacity:.5}}
+.mv{display:inline-flex;gap:2px;align-items:center;margin-right:6px;opacity:0;user-select:none;vertical-align:middle}
+.mv b,.mv i{font:12px/1 system-ui;font-style:normal;font-weight:400;cursor:pointer;border:1px solid #ddd;border-radius:4px;padding:3px 6px;background:#fff;color:#555}.mv i{cursor:grab}.mv b:hover,.mv i:hover{background:#fff7d6}
+li:hover>.mv,h3:hover>.mv,tr:hover .mv,figure:hover .mv,.mv:focus-within{opacity:1}
+.dragging{opacity:.35}.ov-b{box-shadow:0 -3px 0 #e0b100}.ov-a{box-shadow:0 3px 0 #e0b100}tr.ov-b{box-shadow:none}tr.ov-b>td{box-shadow:inset 0 3px 0 #e0b100}tr.ov-a{box-shadow:none}tr.ov-a>td{box-shadow:inset 0 -3px 0 #e0b100}
+figure.ov-b{box-shadow:-5px 0 0 #e0b100}figure.ov-a{box-shadow:5px 0 0 #e0b100}ul.ov-end{box-shadow:0 3px 0 #e0b100}
+@media(max-width:700px){.mv{opacity:.7}main{margin:0;padding:20px}.grid{grid-template-columns:1fr 1fr}.x{opacity:.5}}
 @media print{@page{margin:14mm}body{background:#fff}nav,.ui,.ui *{display:none!important}main{margin:0;padding:0;box-shadow:none;max-width:none}.day{break-inside:avoid}h2,h4{break-after:avoid}}</style></head><body>
 <nav><button class="main" id="save">Lưu file</button><button id="print">In / PDF</button><button id="lang">English</button><span id="msg">Bấm vào chữ để sửa</span></nav>
-<main id="sheet" data-rev="5">
+<main id="sheet" data-rev="6">
 <h1 contenteditable>Chuyến đi Tết 2027</h1>
 <p class="sub" contenteditable>23/01 – 13/02/2027 · 2 người 50 tuổi, 2 người 70 tuổi, 1 bé 2,5 tuổi</p>
 <h2>Lịch trình</h2>
@@ -44,9 +49,41 @@ function L(v){return lang()==='en'&&EN[v]||v}
 function clean(e){return e.textContent.replace('×','').trim()}
 function prep(root){[].forEach.call(root.querySelectorAll(SEL),function(e){if(e.dataset.vi)return;var t=clean(e);if(EN[t]){e.dataset.vi=t;e.dataset.en=EN[t]}})}
 function apply(root,to){[].forEach.call(root.querySelectorAll('[data-vi]'),function(e){var from=to==='en'?e.dataset.vi:e.dataset.en;if(clean(e)===from)e.textContent=to==='en'?e.dataset.en:e.dataset.vi})}
-function refresh(){prep(document);if(lang()==='en')apply(document,'en')}
+function refresh(){deco();prep(document);if(lang()==='en')apply(document,'en')}
 var lb=document.getElementById('lang');
 function setLang(to){prep(document);sheet.dataset.lang=to;apply(document,to);document.documentElement.lang=to==='en'?'en':'vi';lb.textContent=to==='en'?'Tiếng Việt':'English';msg.textContent=L('Bấm vào chữ để sửa');store()}
+/* kéo thả và nút lên/xuống */
+function mk(){var m=document.createElement('span');m.className='mv ui';m.contentEditable='false';m.innerHTML='<b data-act="up" title="Lên">↑</b><b data-act="down" title="Xuống">↓</b><i class="dg" draggable="true" title="Kéo để di chuyển">⋮⋮</i>';return m}
+function deco(){
+ [].forEach.call(sheet.querySelectorAll('.day li'),function(n){if(!n.querySelector(':scope>.mv'))n.insertBefore(mk(),n.firstChild)});
+ [].forEach.call(sheet.querySelectorAll('.day>h3'),function(n){if(!n.querySelector(':scope>.mv'))n.insertBefore(mk(),n.firstChild)});
+ [].forEach.call(sheet.querySelectorAll('#hotels tr td.ui'),function(n){if(!n.querySelector('.mv'))n.insertBefore(mk(),n.firstChild)});
+ [].forEach.call(sheet.querySelectorAll('figure .tools'),function(n){if(!n.querySelector('.mv'))n.insertBefore(mk(),n.firstChild)})}
+function kind(n){return n.matches('li')?'li':n.matches('.day')?'day':n.matches('tr')?'row':'card'}
+function itemOf(h){return h.closest('li,.day,tr.item,figure')}
+function nudge(it,dir){var sib=dir<0?it.previousElementSibling:it.nextElementSibling,p=it.parentNode;
+ if(sib&&sib.tagName===it.tagName){p.insertBefore(dir<0?it:sib,dir<0?sib:it)}
+ else if(it.tagName==='LI'){var d=it.closest('.day'),o=dir<0?d.previousElementSibling:d.nextElementSibling;
+  if(o&&o.classList.contains('day')){var u=o.querySelector('ul');if(dir<0)u.appendChild(it);else u.insertBefore(it,u.firstChild)}}
+ it.scrollIntoView({block:'nearest'})}
+sheet.addEventListener('click',function(ev){var b=ev.target.closest('[data-act=up],[data-act=down]');if(!b)return;
+ nudge(itemOf(b),b.dataset.act==='up'?-1:1);store()});
+var drag=null,mark=null;
+function clearMark(){[].forEach.call(sheet.querySelectorAll('.ov-b,.ov-a,.ov-end'),function(n){n.classList.remove('ov-b','ov-a','ov-end')});mark=null}
+sheet.addEventListener('dragstart',function(e){var h=e.target.closest&&e.target.closest('.dg');if(!h)return;drag=itemOf(h);
+ e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x');try{e.dataTransfer.setDragImage(drag,10,10)}catch(_){}
+ setTimeout(function(){drag&&drag.classList.add('dragging')},0)});
+sheet.addEventListener('dragover',function(e){if(!drag)return;var k=kind(drag),t=null,end=null;
+ if(k==='li'){t=e.target.closest('.day li');if(!t){var d=e.target.closest('.day');end=d&&d.querySelector('ul')}}
+ else if(k==='day')t=e.target.closest('.day');else if(k==='row')t=e.target.closest('#hotels tr');else t=e.target.closest('figure');
+ if(e.clientY<80)scrollBy(0,-18);else if(e.clientY>innerHeight-80)scrollBy(0,18);
+ clearMark();if(t===drag||(!t&&!end))return;e.preventDefault();e.dataTransfer.dropEffect='move';
+ if(t){var r=t.getBoundingClientRect(),after=k==='card'?e.clientX>r.left+r.width/2:e.clientY>r.top+r.height/2;t.classList.add(after?'ov-a':'ov-b');mark={t:t,after:after}}
+ else{end.classList.add('ov-end');mark={end:end}}});
+sheet.addEventListener('drop',function(e){if(!drag||!mark)return;e.preventDefault();
+ if(mark.end)mark.end.appendChild(drag);else if(mark.after)mark.t.parentNode.insertBefore(drag,mark.t.nextSibling);else mark.t.parentNode.insertBefore(drag,mark.t);
+ clearMark();store()});
+sheet.addEventListener('dragend',function(){if(drag)drag.classList.remove('dragging');drag=null;clearMark()});
 lb.onclick=function(){setLang(lang()==='en'?'vi':'en')};
 refresh();if(lang()==='en'){lb.textContent='Tiếng Việt';msg.textContent=L('Bấm vào chữ để sửa');document.documentElement.lang='en'}
 function clone(sel,scope){var n=scope.querySelector(sel);return n?n.cloneNode(true):null}
